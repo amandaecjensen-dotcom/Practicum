@@ -1,0 +1,2335 @@
+---
+title: "CHA"
+output:
+  pdf_document:
+    toc: true
+    latex_engine: xelatex
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+    fig_height: 6
+    fig_width: 12
+    fig_align: center
+
+includes:
+  in_header: header.tex
+
+css: styles.css
+---
+
+```{r, include=FALSE, echo=FALSE}
+#Install the package if not already installed
+#install.packages("readxl")
+#install.packages("tidyverse")
+#install.packages("pander")
+# Load the library
+#tinytex::install_tinytex()
+library(readxl)
+library(tidyverse)
+library(dplyr)
+library(ggplot2)
+library(pander)
+library(RColorBrewer)
+library(gtsummary)
+library(kableExtra)
+library(stringr)
+```
+
+```{r, include=FALSE, echo=FALSE}
+# Load an Excel file
+CHA_qual_life <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="qual life")
+CHA_internet <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="internet")
+CHA_emergency <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="emerg prep")
+CHA_suicide <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="suicide")
+CHA_teen <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="teen 13-19")
+CHA_child <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="0-5")
+CHA_smoking <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="smoking")
+CHA_phys_where <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="phys act where")
+CHA_phys_activity <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="physically active")
+CHA_healhty_food <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="healthy food")
+CHA_primary_care <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="pc access")
+CHA_dental <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="dental care")
+CHA_mental <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="mental health")
+CHA_veggie <- read_excel("/Users/amandajensen/Desktop/Practicum/working copy cha.xlsx", sheet="fruitveg")
+
+```
+
+```{r, include=FALSE, echo=FALSE}
+
+#change the names of the values in each quality of life question and demographic questions
+
+CHA_qual_life <- CHA_qual_life %>%
+  rename(educational_level = edulev) %>%
+  rename(insurance = insur) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(school = recode(school, 'I go to school here.' = '1', '0' = '0'))%>%
+  mutate(faith = recode(faith, 'I am part of a faith group here.' = '1', '0' = '0')) %>%
+  mutate(elder = recode(elder, 'Care for elders and people with disabilities/special needs' = '1', '0' = '0')) %>%
+  rename(elder_disability_care = elder)%>%
+  
+  mutate(antidisc = recode(antidisc, "Anti-discrimination/anti-racism programs" = '1', '0' = '0')) %>%
+  rename(anti_discrimination = antidisc) %>%
+  
+  mutate(chrodis = recode(chrodis, "Chronic disease prevention/management services (heart disease, diabetes)" = '1', '0' = '0')) %>%
+  rename(chronic_disease_prev = chrodis)%>%
+  
+  mutate(teeth = recode(teeth, "Dental care access" = '1', '0' = '0')) %>%
+  rename(dental_access = teeth) %>%
+  
+  mutate(`Education support (drop-out prevention, education opportunities)` = recode(`Education support (drop-out prevention, education opportunities)`, "Education support (drop-out prevention, education opportunities)" = '1', '0' = '0')) %>%
+  rename(edu_support = `Education support (drop-out prevention, education opportunities)`)%>%
+  
+  mutate(`Emergency preparation (storms, power outages, extreme heat)` = recode(`Emergency preparation (storms, power outages, extreme heat)`, "Emergency preparation (storms, power outages, extreme heat)" = '1', '0' = '0' )) %>%
+  rename(Emergency_prep = `Emergency preparation (storms, power outages, extreme heat)`) %>%
+  
+  mutate(employ = recode(employ, "Employment services (job training, job opportunities)" = '1', '0' = '0')) %>%
+  rename(employment_services = employ)%>%
+  
+  mutate(foodhealth = recode(foodhealth, "Food and healthy eating resources" = '1', '0' = '0')) %>%
+  rename(healthy_eating_resources = foodhealth)%>%
+  
+  mutate(`Housing safety and affordability` = recode(`Housing safety and affordability`, "Housing safety and affordability" = '1', '0' = '0')) %>%
+  rename(housing_affordability = `Housing safety and affordability`) %>%
+  
+  mutate(medcare = recode(medcare, "Medical care access" = '1', '0' = '0')) %>%
+  rename(medical_access = medcare)%>%
+  
+  mutate(mentcare = recode(mentcare, "Mental health support and suicide prevention" = '1','0' = '0')) %>%
+  rename(mental_care_access = mentcare)%>%
+  
+  mutate(smoq = recode(smoq, "Nicotine quitting services (smoking tobacco, vaping)" = '1', '0' = '0')) %>%
+  rename(nicotine_quitting = smoq) %>%
+  
+  mutate(`Parenting and child care resources` = recode(`Parenting and child care resources`, "Parenting and child care resources" = '1', '0' = '0')) %>%
+  rename(parenting_resources= `Parenting and child care resources`)%>%
+  
+  mutate(Phys = recode(Phys, "Physical activity opportunities (exercising)" = '1', '0' = '0')) %>%
+  rename(physical_activity_opportunities = Phys)%>%
+  
+  mutate(poll = recode(poll, "Pollution prevention (air, water, land)" = '1', '0' = '0')) %>%
+  rename(pollution_prev = poll)%>%
+  
+  mutate(pubtrans = recode(pubtrans, "Public transportation" = '1', '0' = '0')) %>%
+  rename(public_trans = pubtrans)%>%
+  
+  mutate(sexhealth = recode(sexhealth, "Sexual health promotion and sexual abuse prevention" = '1', '0' = '0')) %>%
+  rename(sexual_health = sexhealth)%>%
+  
+  mutate(socon = recode(socon, "Social connection opportunities (volunteer projects, clubs, community groups)" = '1', '0' = '0')) %>%
+  rename(social_opportunities = socon) %>%
+  
+  mutate(drugabu = recode(drugabu, "Substance misuse prevention (drugs, alcohol)" = '1', '0' = '0')) %>%
+  rename(substanceuse_prevention = drugabu)%>%
+  
+  mutate(vehicle = recode(vehicle, "Vehicle safety (seat belts, car seats, driving safely)" = '1', '0' = '0')) %>%
+  rename(vehicle_safety = vehicle) %>%
+  
+  mutate(vipro = recode(vipro, "Violence prevention (domestic violence, assault, murder)" = '1', '0' = '0')) %>%
+  rename(violence_prev = vipro) %>%
+  
+  mutate(Yengage = recode(Yengage, "Youth engagement (after-school activities, teen programs)" = '1', '0' = '0')) %>%
+  rename(youth_engagement = Yengage) %>%
+  
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))
+#making the 1's and 0's numeric
+CHA_qual_life[c('anti_discrimination', 'elder_disability_care', 'chronic_disease_prev', 'dental_access', 'edu_support', 'Emergency_prep', 'employment_services','healthy_eating_resources', 'housing_affordability', 'medical_access', 'mental_care_access', 'nicotine_quitting', 'parenting_resources', 'physical_activity_opportunities', 'pollution_prev', 'public_trans', 'sexual_health', 'social_opportunities', 'substanceuse_prevention', 'vehicle_safety', 'violence_prev', 'youth_engagement')] <- lapply(
+  CHA_qual_life[c('anti_discrimination', 'elder_disability_care', 'chronic_disease_prev', 'dental_access', 'edu_support', 'Emergency_prep', 'employment_services','healthy_eating_resources', 'housing_affordability', 'medical_access', 'mental_care_access', 'nicotine_quitting', 'parenting_resources', 'physical_activity_opportunities', 'pollution_prev', 'public_trans', 'sexual_health', 'social_opportunities', 'substanceuse_prevention', 'vehicle_safety', 'violence_prev', 'youth_engagement')],
+  as.numeric
+)
+# grouping those who live and work here 
+
+CHA_qual_life <- CHA_qual_life %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0'))
+
+#recoding and regrouping the zip codes to be in 3 regions
+# 1: madison mayodan stoneville. 2: Eden/part of Reidsville. 3: Reidsville wentworth.
+CHA_qual_life <- CHA_qual_life %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0'))
+
+#RACE column 
+CHA_qual_life <- CHA_qual_life %>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+
+```
+\newpage
+# Summary of Demographics
+The predominant Racial Group shown in this survey is White, with Black and Hispanic coming in second and third. There was one American Indian/Alaska Native, and two Asian. There were none of Pacific Island decent. The predominant household income reported was $75,000 or more with $50,000-$74,999 the second reported. This stays consistant for those who are black and white; however, it changes for those who are Hispanic with the predominant household income being $25,000-$34,999. Most people who completed this survey have less than a bachelors degree. 23 people do not have a high school diploma; 71 have a high school diploma or equivalent; 192 have some callage, associates, or vocational training; 247 people have a Bachelors degree or higher. The top two jobs among those surveyed are Heath Care, and Government jobs with Retired being the third most chosen. The predominant insurance type is Private Insurance. 44.1% of Hispanics surveyed do not have insurance wheras 2.7%  of blacks and 3.9% of whites don’t have insurance. of those who completed the survey the majority came from Reidsville and Wentworth zip codes. Most people who completed the survey live and work in Rockingham County. The predominant age group of those who took the survey is Middle Age being ages 40 to 49. There are substantially more women than men who completed the survey. This is not entirely representative of the Rockingham County population. According to the 2020 Census there is nearly a 50/50 split between each gender. This may cause issues in generalizability of the data contained within this report. Median Household income may not fully reflect that of the county since this report shows the most prevelant income level to be 75K or higher. When the 2020 Census shows 50K to be the median level of household income for the county.  
+
+\newpage
+
+## Racial Makeup
+
+```{r, echo=FALSE}
+#bar chart of people within each racial group
+race_bar <- ggplot(CHA_qual_life, aes(x = Race, fill = Race)) +
+  geom_bar() +
+  scale_fill_brewer(palette = "Greens", na.value = "gray50",
+    na.translate = TRUE) +
+  labs(x = "Race",
+       y = "Count",
+       title = "Racial Groups") +
+  scale_x_discrete(labels = \(x) str_wrap(x, width = 15)) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1),legend.position = "none")
+race_bar
+        
+```
+
+## Income
+```{r, echo=FALSE}
+#reordering income from least to greatest
+income_reordered <- CHA_qual_life %>%
+  mutate(income = fct_relevel(
+    income,
+    "0",
+    "Less than $10,000",
+    "$10,000-$14,999",
+    "$15,000-$24,999",
+    "$25,000-$34,999",
+    "$35,000-$49,999",
+    "$50,000-$74,999",
+    "$75,000 or more"
+  ))
+#barchart showing income
+income_bar <- ggplot(income_reordered, aes(x = income, fill = income)) +
+  geom_bar() +
+  scale_fill_brewer(palette = "OrRd", na.value = "gray50",
+    na.translate = TRUE) +
+  labs(x = "Income",
+       y = "Count of Households",
+       title = "Total Income per Household") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1), legend.position = "none")
+income_bar
+
+```
+
+### Income per Household by Race
+
+```{r, echo=FALSE}
+
+#bar chart showing race and income
+income_race_bar <- ggplot(income_reordered, aes(x = income, fill = Race)) +
+  geom_bar() +
+   scale_fill_brewer(palette = "OrRd", na.value = "gray50",
+    na.translate = TRUE) +
+  labs(x = "Income",
+       y = "Count",
+       title = "Income per Household by Race") +
+  theme_minimal()+
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+income_race_bar
+```
+
+```{r, echo=FALSE}
+
+income_race_table <- table(CHA_qual_life$Race, CHA_qual_life$income)
+  
+knitr::kable(income_race_table, escape = FALSE, caption = "Income by Race")
+```
+
+## Education
+
+```{r, warning=FALSE, echo=FALSE}
+
+#barchart of educational attainment
+education_bar <- ggplot(
+  CHA_qual_life,
+  aes(
+    x = fct_relevel(
+      educational_level,
+      "0",
+      "Less than 9th grade",
+      "9th-12th grade, no diploma",
+      "High school diploma, GED, or equivalent",
+      "Some college, no degree",
+      "Associate’s degree or vocational training",
+      "Bachelor’s degree",
+      "Graduate or professional degree"),
+    fill = educational_level
+  )) +
+   scale_fill_brewer(palette = "OrRd", na.value = "gray50",
+    na.translate = TRUE) +
+  labs(x = "Educational Attainment",
+       y = "Count",
+       title = "Educational Attainment within Rockingham County") +
+  geom_bar() +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1), legend.position = "none")
+
+education_bar
+```
+
+### Educational Level by Race
+```{r, echo=FALSE}
+#edu_race_table <- table(qual_life_race$Race, qual_life_race$educational_level)
+
+education_reordered <- CHA_qual_life %>%
+  mutate(edu_attainment = fct_relevel(
+    educational_level,
+    "0",
+    "Less than 9th grade",
+    "9th-12th grade, no diploma",
+    "High school diploma, GED, or equivalent",
+    "Some college, no degree",
+    "Associate’s degree or vocational training",
+    "Bachelor’s degree",
+    "Graduate or professional degree"
+  ))
+
+education_table <- table(
+  education_reordered$Race,
+  education_reordered$edu_attainment)
+
+knitr::kable(education_table, caption = "Educational Attainment by Race")
+
+```
+
+## Job Status
+
+```{r, echo=FALSE}
+job_bar <- ggplot(CHA_qual_life, aes(x = job, fill = job)) +
+  geom_bar() +
+  scale_fill_brewer(palette = "Spectral", na.value = "gray50",
+    na.translate = TRUE) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1), legend.position = "none")
+job_bar
+```
+
+## Insurance Type
+
+```{r, echo=FALSE}
+
+insurance_bar <- ggplot(
+  CHA_qual_life,
+  aes(x = insurance, fill = insurance)
+) +
+  geom_bar() +
+  scale_fill_brewer(
+    palette = "Spectral",
+    na.value = "gray50",
+    na.translate = TRUE
+  ) +
+  scale_x_discrete(labels = \(x) str_wrap(x, width = 15)) +
+  labs(
+    title = "Insurance",
+    x = "Insurance Type",
+    y = "Count"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "none"
+  )
+
+insurance_bar
+```
+
+### Insurance by Race
+
+```{r, echo=FALSE}
+insurance_race_table <- table(CHA_qual_life$Race, CHA_qual_life$insurance)
+
+insurance_race_percent <- prop.table(insurance_race_table, margin = 1) * 100
+
+knitr::kable(
+  round(insurance_race_percent, 1),
+  caption = "Percentage of Insurance Type Within Each Race"
+)
+```
+
+## Zip Code Region 
+
+
+```{r, echo=FALSE}
+zip_bar <- ggplot(CHA_qual_life, aes(x = zip, fill = zip)) +
+  geom_bar() +
+  scale_fill_brewer(
+    palette = "Greens",
+    na.value = "gray50",
+    na.translate = TRUE,
+    name = "Zip Code Region",
+    labels = c(
+      "0" = "No Answer",
+      "1" = "Madison, Mayodan, Stoneville",
+      "2" = "Eden, Uppper Part of Reidsville",
+      "3" = "Reidsville, Wentworth"
+    )
+  ) +
+  labs(title = "Population by Zip Code Region",
+       x = "Zip Code Region",
+       y = "Count")+
+  theme_minimal() 
+zip_bar
+```
+
+## Live and Work Here Status
+
+```{r, echo=FALSE}
+#barchart for those who live and work/ don't live or work here
+
+live_work_bar <- ggplot(CHA_qual_life, aes(x = factor(live), fill = factor(work))) +
+  geom_bar() +
+  scale_fill_brewer(
+    palette = "Oranges",
+    na.value = "gray50",
+    na.translate = TRUE,
+    labels = c("Don't work here", "Work Here")
+  ) +
+  scale_x_discrete(
+    labels = c("Don't Live Here", "Live Here")
+  ) +
+  labs(
+    title = "Live and Work Here Status",
+    x = "Live Here",
+    y = "Count",
+    fill = "Status"
+  ) +
+  theme_minimal()
+
+live_work_bar
+
+```
+
+## Age Group 
+Young Adult includes ages 18 to 39, Middle age includes 40 to 49, and Elderly includes 60 to 75 and above. 
+```{r, echo=FALSE,fig.align='center'}
+
+age_bar <- ggplot(CHA_qual_life, aes(x = age, fill = age)) +
+  geom_bar() +
+  scale_fill_brewer(
+    palette = "Oranges",
+    na.value = "gray50",
+    na.translate = TRUE) +
+  labs(
+    title = "Age Groups",
+    x = "Age Group",
+    y = "Count",
+    fill = "Status"
+  ) +
+  theme_minimal()
+
+age_bar
+```
+
+## Gender
+ 
+```{r, echo=FALSE}
+
+gender_bar <- ggplot(CHA_qual_life, aes(x = factor(gender), fill = gender)) +
+  geom_bar() +
+  scale_fill_brewer(
+    palette = "Oranges",
+    na.value = "gray50",
+    na.translate = TRUE) +
+  labs(
+    title = "Gender",
+    x = "Gender",
+    y = "Count"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+
+gender_bar
+```
+
+# Quality of Life
+The tables below show the quality of life indicators separated by race and zip code region. Elder Disability Care was chosen as a top priority for those who are black and white whereas Medical Access was chosen as a top priority for those who are Hispanic. When separated by zip code, the top priority for all three regions was Elder Disability Care.
+
+## Quality of Life Grouped by Race
+
+```{r, echo=FALSE}
+
+#percentage of each racial group to vote for each thing
+qual_life_table1 <- CHA_qual_life %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(),
+    "Anti-discimination" = mean(anti_discrimination == 1, na.rm = TRUE) * 100,
+    "Elder/Disability Care" = mean(elder_disability_care ==1, na.rm = TRUE) * 100, 
+    "Chronic Disease Prevention" = mean(chronic_disease_prev == 1, na.rm = TRUE) * 100, 
+    "Dental Care Access" = mean(dental_access == 1, na.rm = TRUE) * 100, 
+    "Educational Support" = mean(edu_support == 1, na.rm = TRUE) * 100, 
+    "Emergency Preparedness" = mean(Emergency_prep == 1, na.rm = TRUE) * 100,
+    .groups = "drop") %>%
+  mutate(across(-c(Race, Total), ~ round(.x, 2)))
+knitr::kable(qual_life_table1, caption = "Percent Race Vote for Quality of Life Indicators")
+```
+
+```{r, echo=FALSE}
+
+qual_life_table2 <- CHA_qual_life %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(),
+    "Employment Services" = mean(employment_services == 1, na.rm = TRUE) * 100, 
+    "Healthy Eating Resource" = mean(healthy_eating_resources == 1, na.rm = TRUE) * 100, 
+    "Housing Affordability" = mean(housing_affordability == 1, na.rm = TRUE) * 100, 
+    "Medical Access" = mean(medical_access == 1, na.rm = TRUE) * 100, 
+    "Mental Health Care Access" = mean(mental_care_access == 1, na.rm = TRUE) * 100, 
+    "Nicotine Quitting" = mean(nicotine_quitting == 1, na.rm = TRUE) * 100, 
+    "Parenting Resources" = mean(parenting_resources == 1, na.rm = TRUE) * 100,
+    "Physical Activity Opportunities" = mean(physical_activity_opportunities == 1, na.rm = TRUE) * 100,
+    .groups = "drop") %>%
+  mutate(across(-c(Race, Total), ~ round(.x, 2)))
+knitr::kable(qual_life_table2, caption = "Percent Race Vote for Quality of Life Indicators cont.")
+```
+
+```{r, echo=FALSE}
+    
+qual_life_table3 <- CHA_qual_life %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(),
+    "Pollution Prevention" = mean(pollution_prev == 1, na.rm = TRUE) * 100, 
+    "Public Transportation" = mean(public_trans == 1, na.rm = TRUE) * 100, 
+    "Sexual Health" = mean(sexual_health == 1, na.rm = TRUE) * 100, 
+    "Social Opportunities" = mean(social_opportunities == 1, na.rm = TRUE) * 100, 
+    "Substance-Use Prevention" = mean(substanceuse_prevention == 1, na.rm = TRUE) * 100, 
+    "Vehicle Safety" = mean(vehicle_safety == 1, na.rm = TRUE) * 100, 
+    "Violence Prev" = mean(violence_prev == 1, na.rm = TRUE) * 100, 
+    "Youth Engagement" = mean(youth_engagement == 1, na.rm = TRUE) * 100,
+    .groups = "drop"
+  ) %>%
+  mutate(across(-c(Race, Total), ~ round(.x, 2)))
+
+knitr::kable(qual_life_table3, caption = "Percent Race Vote for Quality of Life Indicators cont.")
+```
+
+```{r, echo=FALSE, results='hold'}
+#top five issues
+qual_life_table_full <- CHA_qual_life %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(),
+    anti_discrimination_percent = round(mean(anti_discrimination == 1, na.rm = TRUE) * 100, 2),
+    elder_disability_care = round(mean(elder_disability_care == 1, na.rm = TRUE) * 100, 2),
+    chronic_disease_prev = round(mean(chronic_disease_prev == 1, na.rm = TRUE) * 100, 2),
+    dental_access = round(mean(dental_access == 1, na.rm = TRUE) * 100, 2),
+    edu_support = round(mean(edu_support == 1, na.rm = TRUE) * 100, 2),
+    Emergency_prep = round(mean(Emergency_prep == 1, na.rm = TRUE) * 100, 2),
+    employment_services = round(mean(employment_services == 1, na.rm = TRUE) * 100, 2),
+    healthy_eating_resources = round(mean(healthy_eating_resources == 1, na.rm = TRUE) * 100, 2),
+    housing_affordability = round(mean(housing_affordability == 1, na.rm = TRUE) * 100, 2),
+    medical_access = round(mean(medical_access == 1, na.rm = TRUE) * 100, 2),
+    mental_care_access = round(mean(mental_care_access == 1, na.rm = TRUE) * 100, 2),
+    nicotine_quitting = round(mean(nicotine_quitting == 1, na.rm = TRUE) * 100, 2),
+    parenting_resources = round(mean(parenting_resources == 1, na.rm = TRUE) * 100, 2),
+    physical_activity_opportunities = round(mean(physical_activity_opportunities == 1, na.rm = TRUE) * 100, 2),
+    pollution_prev = round(mean(pollution_prev == 1, na.rm = TRUE) * 100, 2),
+    public_trans = round(mean(public_trans == 1, na.rm = TRUE) * 100, 2),
+    sexual_health = round(mean(sexual_health == 1, na.rm = TRUE) * 100, 2),
+    social_opportunities = round(mean(social_opportunities == 1, na.rm = TRUE) * 100, 2),
+    substanceuse_prevention = round(mean(substanceuse_prevention == 1, na.rm = TRUE) * 100, 2),
+    vehicle_safety = round(mean(vehicle_safety == 1, na.rm = TRUE) * 100, 2),
+    violence_prev = round(mean(violence_prev == 1, na.rm = TRUE) * 100, 2),
+    youth_engagement = round(mean(youth_engagement == 1, na.rm = TRUE) * 100, 2),
+    .groups = "drop"
+  )
+
+top5_issues <- qual_life_table_full %>%
+  pivot_longer(
+    cols = -c(Race, Total),
+    names_to = "Issue",
+    values_to = "Percent"
+  ) %>%
+  group_by(Race) %>%
+   filter(Race != "Asian",
+         Race != "American Indian Alaska Native") %>%
+  slice_max(order_by = Percent, n = 5) %>%
+  arrange(Race, desc(Percent)) %>%
+  mutate(`Issue` = recode(`Issue`, 
+                        anti_discrimination_percent = "Anti Discrimination",
+                        elder_disability_care = "Elder Disability Care",
+                        chronic_disease_prev = "Chronic Disease Prevention",
+                        dental_access = "Dental Access",
+                        edu_support = "Educational Support",
+                        Emergency_prep = "Emergency Preperation",
+                        employment_services = "Employment Services",
+                        healthy_eating_resources = "Healthy Eating Resources",
+                        housing_affordability = "Housing Affordability",
+                        medical_access = "Medical Access",
+                        mental_care_access = "Mental Care Access",
+                        nicotine_quitting = "Quitting Nicotine",
+                        parenting_resources = "Parenting Resources",
+                        physical_activity_opportunities = "Physical Activity Opportunities",
+                        pollution_prev = "Pollution Prevention",
+                        public_trans = "Public Transportation",
+                        sexual_health = "Sexual Health",
+                        social_opportunities = "Social Opportunities",
+                        substanceuse_prevention = "Substance use Prevention",
+                        vehicle_safety = "Vehicel Safety",
+                        violence_prev = "Violence Prevention",
+                        youth_engagement = "Youth Engement Opportunities"))
+
+knitr::kable(top5_issues, caption = "Top Five Issues for each Race")
+```
+
+## Quality of Life Grouped by Zip Code Region
+
+```{r, echo= FALSE}
+qual_life_table3 <- CHA_qual_life %>%
+  group_by(zip) %>%
+  summarise(
+    Total = n(),
+    anti_discrimination_percent = round(mean(anti_discrimination == 1, na.rm = TRUE) * 100, 2),
+    elder_disability_care = round(mean(elder_disability_care ==1, na.rm = TRUE) * 100, 2), 
+    chronic_disease_prev = round(mean(chronic_disease_prev == 1, na.rm = TRUE) * 100, 2), 
+    dental_access = round(mean(dental_access == 1, na.rm = TRUE) * 100, 2),
+    edu_support = round(mean(edu_support == 1, na.rm = TRUE) * 100, 2),
+    Emergency_prep = round(mean(Emergency_prep == 1, na.rm = TRUE) * 100, 2), 
+    employment_services = round(mean(employment_services == 1, na.rm = TRUE) * 100, 2), 
+    healthy_eating_resources = round(mean(healthy_eating_resources == 1, na.rm = TRUE) * 100, 2),
+    housing_affordability = round(mean(housing_affordability == 1, na.rm = TRUE) * 100, 2),
+    medical_access = round(mean(medical_access == 1, na.rm = TRUE) * 100, 2),
+    mental_care_access = round(mean(mental_care_access == 1, na.rm = TRUE) * 100, 2),
+    nicotine_quitting = round(mean(nicotine_quitting == 1, na.rm = TRUE) * 100, 2),
+    parenting_resources = round(mean(parenting_resources == 1, na.rm = TRUE) * 100, 2),
+    physical_activity_opportunities = round(mean(physical_activity_opportunities == 1, na.rm = TRUE) * 100, 2),
+    pollution_prev = round(mean(pollution_prev == 1, na.rm = TRUE) * 100, 2),
+    public_trans = round(mean(public_trans == 1, na.rm = TRUE) * 100, 2),
+    sexual_health = round(mean(sexual_health == 1, na.rm = TRUE) * 100, 2),
+    social_opportunities = round(mean(social_opportunities == 1, na.rm = TRUE) * 100, 2),
+    substanceuse_prevention = round(mean(substanceuse_prevention == 1, na.rm = TRUE) * 100, 2),
+    vehicle_safety = round(mean(vehicle_safety == 1, na.rm = TRUE) * 100, 2),
+    violence_prev = round(mean(violence_prev == 1, na.rm = TRUE) * 100, 2),
+    youth_engagement = round(mean(youth_engagement == 1, na.rm = TRUE) * 100, 2),
+    .groups = "drop")
+
+#top five issues by zip code
+top5_issues_zip <-qual_life_table3 %>%
+  pivot_longer(
+    cols = -c(zip, Total),
+    names_to = "Issue",
+    values_to = "Percent"
+  ) %>%
+  group_by(zip) %>%
+  slice_max(order_by = Percent, n = 5) %>%
+  arrange(zip, desc(Percent)) %>%
+  mutate(`Issue` = recode(`Issue`, 
+                        anti_discrimination_percent = "Anti Discrimination",
+                        elder_disability_care = "Elder Disability Care",
+                        chronic_disease_prev = "Chronic Disease Prevention",
+                        dental_access = "Dental Access",
+                        edu_support = "Educational Support",
+                        Emergency_prep = "Emergency Preperation",
+                        employment_services = "Employment Services",
+                        healthy_eating_resources = "Healthy Eating Resources",
+                        housing_affordability = "Housing Affordability",
+                        medical_access = "Medical Access",
+                        mental_care_access = "Mental Care Access",
+                        nicotine_quitting = "Quitting Nicotine",
+                        parenting_resources = "Parenting Resources",
+                        physical_activity_opportunities = "Physical Activity Opportunities",
+                        pollution_prev = "Pollution Prevention",
+                        public_trans = "Public Transportation",
+                        sexual_health = "Sexual Health",
+                        social_opportunities = "Social Opportunities",
+                        substanceuse_prevention = "Substance use Prevention",
+                        vehicle_safety = "Vehicel Safety",
+                        violence_prev = "Violence Prevention",
+                        youth_engagement = "Youth Engement Opportunities"))
+
+knitr::kable(top5_issues_zip, caption = "Top Five Issues Grouped by Zip Code Region")
+```
+
+# Internet 
+The majority of people who completed this survey do not have internet issues. For those who do, Too Expensive was the predominant issue marked. Lack of knowledge was chosen by 5.16% of those who are Elderly whereas only 0.66% of Young Adults cited this issue.
+```{r, echo=FALSE}
+#recoding internet stuff to 0's and 1's
+internet <- CHA_internet %>%
+  mutate(cost = recode(cost, 'Cost of internet service' = '1', '0' = '0')) %>%
+  mutate(knowledge = recode(knowledge, 'I don’t know how to use devices like computers or tablets' = '1', '0' = '0')) %>%
+  mutate(not_needed = recode(not_needed, 'I don’t need internet service at home' = '1', '0' = '0')) %>%
+  mutate(lack_service = recode(lack_service, 'Lack of internet service in my area' = '1', '0' = '0')) %>%
+  mutate(no_devise = recode(no_devise, 'No device (laptop, desktop, tablet)' = '1', '0' = '0')) %>%
+  mutate(no_issue = recode(no_issue, 'None of these' = '1', '0' = '0')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+
+```
+
+```{r, echo=FALSE}
+#making table of counts for each internet/device issue
+internet_counts <- internet %>%
+  pivot_longer(
+    cols = c(cost, knowledge, not_needed,
+             lack_service, no_devise, no_issue),
+    names_to = "Reason",
+    values_to = "Selected"
+  ) %>%
+  filter(Selected == "1") %>%
+  count(Reason, name = "Count")%>%
+  mutate(
+    Reason = recode(
+      Reason,
+      cost = "Too Expensive",
+      knowledge = "Lack of Knowledge",
+      not_needed = "Not Needed",
+      lack_service = "No Service Available",
+      no_devise = "No Device",
+      no_issue = "No Issues"))
+
+#Bar chart
+internet_bar <- ggplot(
+  internet_counts,
+  aes(x = Reason, y = Count, fill = Reason)
+) +
+  geom_col() +
+  scale_fill_brewer(
+    palette = "Greens",
+    na.value = "gray50",
+    na.translate = TRUE
+  ) +
+  labs(
+    x = "Reason",
+    y = "Count",
+    title = "Internet and Device Opinions"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    legend.position = "none"
+  )
+
+internet_bar
+    
+#knitr::kable(internet_counts, escape = FALSE, caption = "Internet and Devices")
+```
+
+## Internet by Zip Code Region
+
+```{r, echo=FALSE}
+#zip code internet status
+
+internet_zip_table <- internet %>%
+  group_by(zip) %>%
+  summarise(
+    Total = n(), 
+    "Too Expensive" = round(mean(cost == 1, na.rm = TRUE) * 100, 2),
+    "Lack of Knowledge" = round(mean(knowledge == 1, na.rm = TRUE) * 100, 2),
+    "Not Needed" = round(mean(not_needed == 1, na.rm = TRUE) * 100, 2),
+    "No Services Available" = round(mean(lack_service == 1, na.rm = TRUE) * 100, 2),
+    "No Device" = round(mean(no_devise == 1, na.rm = TRUE) * 100, 2),
+    "No Issues" = round(mean(no_issue == 1, na.rm = TRUE) * 100, 2))
+knitr::kable(internet_zip_table, caption = "Percent of Each Zip Code Region to Mark Each Answer")
+```
+
+## Internet by Racial Group
+
+```{r, echo=FALSE}
+internet_table1 <- internet %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(), 
+    "Too Expensive" = round(mean(cost == 1, na.rm = TRUE) * 100, 2),
+    "Lack of Knowledge" = round(mean(knowledge == 1, na.rm = TRUE) * 100, 2),
+    "Not Needed" = round(mean(not_needed == 1, na.rm = TRUE) * 100, 2),
+    "No Services Available" = round(mean(lack_service == 1, na.rm = TRUE) * 100, 2),
+    "No Device" = round(mean(no_devise == 1, na.rm = TRUE) * 100, 2),
+    "No Issues" = round(mean(no_issue == 1, na.rm = TRUE) * 100, 2))
+knitr::kable(internet_table1, caption = "Percent of Each Racial Group to Mark Each Answer")
+```
+
+## Internet by Age Group
+```{r, echo=FALSE}
+internet_table1 <- internet %>%
+  group_by(age) %>%
+  summarise(
+    Total = n(), 
+    "Too Expensive" = round(mean(cost == 1, na.rm = TRUE) * 100, 2),
+    "Lack of Knowledge" = round(mean(knowledge == 1, na.rm = TRUE) * 100, 2),
+    "Not Needed" = round(mean(not_needed == 1, na.rm = TRUE) * 100, 2),
+    "No Services Available" = round(mean(lack_service == 1, na.rm = TRUE) * 100, 2),
+    "No Device" = round(mean(no_devise == 1, na.rm = TRUE) * 100, 2),
+    "No Issues" = round(mean(no_issue == 1, na.rm = TRUE) * 100, 2))
+knitr::kable(internet_table1, caption = "Percent of Each Age Group to Mark Each Answer")
+```
+
+
+
+# Emergency Preparedness
+
+Most people who completed this survey have batteries, blankets, flashlights, and a first-aid kit. Items that chosen nearing or less than half are non parishable food, prescription drugs, power bank, and battery radio. Only half of those surveyed marked having a fire plan. Less than half have a tornado plan. Of those surveyed most people obtain their news from a phone app and social media. 
+
+```{r, echo=FALSE}
+#recoding
+emergency_prep <- CHA_emergency %>%
+  mutate(batteries = recode(batteries, 'Batteries' = '1', '0' = '0')) %>%
+  mutate(blankets = recode(blankets, 'Blankets' = '1', '0' = '0')) %>%
+  mutate(water = recode(water, 'Drinking water for at least 3 days' = '1', '0' = '0')) %>%
+  mutate(fire_plan = recode(fire_plan, 'Fire evacuation plan' = '1', '0' = '0')) %>%
+  mutate(first_aid_kit = recode(first_aid_kit, 'First aid kit' = '1', '0' = '0')) %>%
+  mutate(flashlight = recode(flashlight, 'Flashlight' = '1', '0' = '0')) %>%
+  mutate(can_opener = recode(can_opener, 'Non-electric can opener' = '1', '0' = '0')) %>%
+  mutate(stable_food = recode(stable_food, 'Non-perishable food for at least 3 days' = '1', '0' = '0')) %>%
+  mutate(power_bank = recode(power_bank, 'Power bank to charge devices like cell phones' = '1', '0' = '0'))%>%
+  mutate(prescription_meds = recode(prescription_meds, 'Prescription medication for at least 3 days' = '1', '0' = '0')) %>%
+  mutate(radio = recode(radio, 'Radio powered by batteries, power bank, solar charging, or hand cranking' = '1', '0' = '0'))%>%
+  mutate(tornado_plan = recode(tornado_plan, 'Tornado sheltering plan' = '1', '0' = '0')) %>%
+  mutate(newspaper = recode(newspaper, 'Newspaper' = '1', '0' = '0')) %>%
+  mutate(online = recode(online, 'Online news site' = '1', '0' = '0')) %>%
+  mutate(radio_news = recode(radio_news, 'Radio' = '1', '0' = '0')) %>%
+  mutate(roco_alert = recode(roco_alert, 'RoCo Alert Now (emergency text/call system)' = '1', '0' = '0')) %>%
+  mutate(phone_app = recode(phone_app, 'Smartphone app' = '1', '0' = '0')) %>%
+  mutate(social_media = recode(social_media, 'Social media (Facebook, etc.)' = '1', '0' = '0')) %>%
+  mutate(tv_news = recode(tv_news, 'TV news' = '1', '0' = '0')) %>%
+  mutate(word_of_mouth = recode(word_of_mouth, 'Word of mouth' = '1', '0' = '0'))%>%
+  mutate(none = recode(none, 'None of these' = '1', '0' = '0')) %>%
+  #recoding age
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  #zip and live here status recode
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  #race recode
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  #making a race column
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+
+```
+
+
+
+```{r, echo=FALSE}
+emergency_count <- emergency_prep %>%
+  pivot_longer(
+    cols = c(batteries, blankets, water, fire_plan, first_aid_kit, flashlight, can_opener, stable_food, power_bank, prescription_meds, radio, tornado_plan),
+    names_to = "Emergency_Plan",
+    values_to = "Selected") %>%
+  filter(Selected == "1") %>%
+  count(Emergency_Plan, name = "Count")%>%
+  mutate(
+    Emergency_Plan = recode(
+      Emergency_Plan,
+      batteries = "Batteries",
+      blankets = "Blankets",
+      water = "Water",
+      fire_plan = "Fire Plan", 
+      first_aid_kit = "First Aid Kit", 
+      flashlight = "Flashlight",
+      can_opener = "can-opener", 
+      stable_food = "Food", 
+      power_bank = "Power Bank", 
+      prescription_meds = "Prescriptions", 
+      radio = "Radio", 
+      tornado_plan = "Tornado Plan"))
+
+knitr::kable(emergency_count, escape = FALSE, caption = "Emergency Preparedness: Summary")
+```
+
+```{r, echo=FALSE}
+#barchart of Emergency plan items
+emergency_bar <- ggplot(emergency_count, aes(x = factor(Emergency_Plan), y = Count, fill = Emergency_Plan)) +
+  geom_col() +
+  scale_fill_brewer(palette = "Paired", na.value = "gray50",
+    na.translate = TRUE) +
+  labs(x = "Emergency tools/plan",
+       y = "Count",
+       title = "Emergency Preparedness") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1), legend.position = "none")
+emergency_bar
+```
+
+```{r, echo=FALSE, out.width='60%'}
+#emergency prep by race
+emergency_table <- emergency_prep %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(), 
+    "Batteries" = round(mean(batteries == 1, na.rm = TRUE) * 100, 2),
+    "Battery Radio" = round(mean(radio == 1, na.rm = TRUE) * 100, 2),
+    "Blankets" = round(mean(blankets == 1, na.rm = TRUE) * 100, 2),
+    "Fire Plan" = round(mean(fire_plan == 1, na.rm = TRUE) * 100, 2),
+    "First Aid Kit" = round(mean(first_aid_kit == 1, na.rm = TRUE) * 100, 2),
+    "Flashlight" = round(mean(flashlight == 1, na.rm = TRUE) * 100, 2))
+    
+
+knitr::kable(emergency_table, escape = FALSE, caption = "Emergency Preparedness by Race: plan and items")
+```
+```{r, echo=FALSE}
+emergency_table2 <- emergency_prep %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(), 
+    "Can-opener" = round(mean(can_opener == 1, na.rm = TRUE) * 100, 2),
+    "Power Bank" = round(mean(power_bank == 1, na.rm = TRUE) * 100, 2),
+    "Prescriptions" = round(mean(prescription_meds == 1, na.rm = TRUE) * 100, 2),
+    "Stable Food" = round(mean(stable_food == 1, na.rm = TRUE) * 100, 2),
+    "Tornado Plan" = round(mean(tornado_plan == 1, na.rm = TRUE) * 100, 2),
+    "Water" = round(mean(water == 1, na.rm = TRUE) * 100, 2))
+knitr::kable(emergency_table2, escape = FALSE, caption = "Emergency Preparedness by Race: plan and items cont.")
+```
+
+```{r, echo=FALSE}
+#emergency prep by zip code region
+emergency_table1 <- emergency_prep %>%
+  group_by(zip) %>%
+  summarise(
+    Total = n(), 
+    "Batteries" = round(mean(batteries == 1, na.rm = TRUE) * 100, 2),
+    "Radio" = round(mean(radio == 1, na.rm = TRUE) * 100, 2),
+    "Blankets" = round(mean(blankets == 1, na.rm = TRUE) * 100, 2),
+    "Fire Plan" = round(mean(fire_plan == 1, na.rm = TRUE) * 100, 2),
+    "First Aid Kit" = round(mean(first_aid_kit == 1, na.rm = TRUE) * 100, 2),
+    "Flashlight" = round(mean(flashlight == 1, na.rm = TRUE) * 100, 2))
+
+
+knitr::kable(emergency_table1, escape = FALSE, caption = "Emergency Preparedness by Zip: Items and Plan")
+```
+
+```{r, echo=FALSE}
+emergency_table3 <- emergency_prep %>%
+  group_by(zip) %>%
+  summarise(
+    Total = n(),
+    "Can-opener" = round(mean(can_opener == 1, na.rm = TRUE) * 100, 2),
+    "Power Bank" = round(mean(power_bank == 1, na.rm = TRUE) * 100, 2),
+    "Prescriptions" = round(mean(prescription_meds == 1, na.rm = TRUE) * 100, 2),
+    "Food" = round(mean(stable_food == 1, na.rm = TRUE) * 100, 2),
+    "Tornado Plan" = round(mean(tornado_plan == 1, na.rm = TRUE) * 100, 2),
+    "Water" = round(mean(water == 1, na.rm = TRUE) * 100, 2))
+
+knitr::kable(emergency_table3, escape = FALSE, caption = "Emergency Preparedness by Zip: Items and Plan cont.")
+```
+
+```{r, echo=FALSE}
+#where people hear about news in the county
+news_count <- emergency_prep %>%
+  pivot_longer(
+    cols = c(newspaper, online, radio_news, roco_alert, phone_app, social_media, tv_news, word_of_mouth, none),
+    names_to = "News",
+    values_to = "Selected") %>%
+  filter(Selected == "1") %>%
+  count(News, name = "Count")%>%
+  mutate(
+    News = recode(
+      News,
+      newspaper = "News Paper",
+      online = "Online",
+      radio_news = "Radio News",
+      roco_alert = "RoCo Alert",
+      phone_app = "Phone App",
+      social_media = "Social Media",
+      tv_news = "TV News",
+      word_of_mouth = "Word-of-mouth",
+      none = "None"))
+
+knitr::kable(news_count, escape = FALSE, caption = "Emergency Preparedness: News")
+```
+
+```{r, echo=FALSE}
+news_table1 <- emergency_prep %>%
+  group_by(age) %>%
+  summarise(
+    Total = n(),
+    "newspaper" = round(mean(newspaper == 1, na.rm = TRUE) * 100, 2),
+    "online" = round(mean(online == 1, na.rm = TRUE) * 100, 2),
+    "radio news" = round(mean(radio_news == 1, na.rm = TRUE) * 100, 2),
+    "roco alert" = round(mean(roco_alert == 1, na.rm = TRUE) * 100, 2),
+    "phone app" = round(mean(phone_app == 1, na.rm = TRUE) * 100, 2),
+    "social media" = round(mean(social_media == 1, na.rm = TRUE) * 100, 2),
+    "tv news" = round(mean(tv_news == 1, na.rm = TRUE) * 100, 2),
+    "word of mouth" = round(mean(word_of_mouth == 1, na.rm = TRUE) * 100, 2),
+    "none" = round(mean(none == 1, na.rm = TRUE) * 100, 2))
+  
+knitr::kable(news_table1, caption = "News Source of each age group: Percentages")
+```
+
+
+
+# Mental Health 
+Of the 552 repondants 392 reported having a mental health disorder. 77.08% of white respondants, 65.77% of black respondants, and 31.03% of hispanic respondants reported having a mental health disorder. Those who identify as Woman reported having a mental health disorder 74.94% of the time compared to 59.22% for those who identify as Man. However, there were substanciall more women surveyed which may contribute to the higher percentage. Cost of mental health care was sited as the greatest barrier by each race. Having no insurance is cited by 24.14% of those who are Hispanic. 
+```{r, echo=FALSE}
+#recoding
+mental_health <- CHA_suicide %>%
+  mutate(mental_health_disorder = recode(mental_health_disorder, 'Yes' = '1', 'No' = '0', '0'= "NA")) %>%
+  mutate(suicide_attempt = recode(suicide_attempt, 'Yes' = '1', 'No' = '0', '0' = 'NA')) %>%
+  mutate(services_available = recode(services_available, 'Yes' = '1', 'No' = '0', '0' = 'NA')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+
+mental_health_2 <- CHA_mental %>%
+  mutate(cost = recode(cost, 'Cost of services' = '1', '0' = '0')) %>%
+  mutate(not_priority = recode(not_priority, 'Mental health care is not a priority for me' = '1', '0' = '0')) %>%
+  mutate(nervous = recode(nervous, 'I am nervous about mental health care' = '1', '0' = '0')) %>%
+  mutate(embarrassed = recode(embarrassed, 'I feel embarrassed about needing mental health care' = '1', '0' = '0')) %>%
+  mutate(lack_comfort = recode(lack_comfort, 'I don’t feel comfortable/welcome in mental health care offices' = '1', '0' = '0')) %>%
+  mutate(no_need = recode(no_need, 'I don’t need mental health care' = '1', '0' = '0')) %>%
+  mutate(bad_experience = recode(bad_experience, 'I have had a bad experience with mental health care' = '1', '0' = '0')) %>%
+  mutate(no_insurance = recode(no_insurance, 'Lack of insurance' = '1', '0' = '0')) %>%
+  mutate(no_transport = recode(no_transport, 'Lack of transportation' = '1', '0' = '0')) %>%
+  mutate(long_wait = recode(long_wait, 'Long waiting lists' = '1', '0' = '0')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+
+```
+
+## Mental Health Disorder
+
+```{r, echo=FALSE}
+#mental health table
+mental_health_count <- mental_health %>%
+  pivot_longer(
+    cols = c(mental_health_disorder, suicide_attempt,	services_available),
+    names_to = "Mental Health",
+    values_to = "Selected") %>%
+  filter(Selected == "1") %>%
+  count(`Mental Health`, name = "Count")%>%
+  mutate(
+     `Mental Health` = recode(
+      `Mental Health`,
+      mental_health_disorder = "Mental Health Disorder",
+      suicide_attempt = "Suicide Attempt",
+      services_available = "Services Available",
+      ))
+
+knitr::kable(mental_health_count, escape = FALSE, caption = "Mental Health Disorders and Suicide")
+```
+
+### Mental Health Disorder by Racial Group
+
+```{r, echo=FALSE}
+#Mental Health Disorder by Race
+#access by race
+mental_disorder_table2 <- mental_health %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(), 
+    "Mental Health Disorder"= round(mean(mental_health_disorder == 1, na.rm = TRUE) * 100, 2),
+    "Suicide Attempt"= round(mean(suicide_attempt == 1, na.rm = TRUE) * 100, 2),
+    "Services Available"= round(mean(services_available == 1, na.rm = TRUE) * 100, 2))
+    
+knitr::kable(mental_disorder_table2, caption = "Mental Disorders by Racial Group: Percentages")
+```
+### Mental Health Disorder by Gender
+
+```{r, echo=FALSE}
+
+mental_disorder_table3 <- mental_health %>%
+  group_by(gender) %>%
+  summarise(
+    Total = n(), 
+    "Mental Health Disorder"= round(mean(mental_health_disorder == 1, na.rm = TRUE) * 100, 2),
+    "Suicide Attempt"= round(mean(suicide_attempt == 1, na.rm = TRUE) * 100, 2),
+    "Services Available"= round(mean(services_available == 1, na.rm = TRUE) * 100, 2))
+    
+knitr::kable(mental_disorder_table3, caption = "Mental Disorders by Gender: Percentages")
+```
+### Mental Health Disorder by Age
+```{r, echo=FALSE}
+mental_disorder_table4 <- mental_health %>%
+  group_by(age) %>%
+  summarise(
+    Total = n(), 
+    "Mental Health Disorder"= round(mean(mental_health_disorder == 1, na.rm = TRUE) * 100, 2),
+    "Suicide Attempt"= round(mean(suicide_attempt == 1, na.rm = TRUE) * 100, 2),
+    "Services Available"= round(mean(services_available == 1, na.rm = TRUE) * 100, 2))
+    
+knitr::kable(mental_disorder_table4, caption = "Mental Disorders by Age Group: Percentages")
+```
+## Mental Health Access
+```{r, echo=FALSE}
+mental_health_count2 <- mental_health_2 %>%
+  pivot_longer(
+    cols = c(cost, not_priority,	nervous, embarrassed,	lack_comfort,	no_need,	bad_experience,	no_insurance,	no_nearby,	no_transport,	long_wait, none_these),
+    names_to = "Mental Health Access",
+    values_to = "Selected") %>%
+  filter(Selected == "1") %>%
+  count(`Mental Health Access`, name = "Count")%>%
+  mutate(
+     `Mental Health Access` = recode(
+      `Mental Health Access`,
+      cost = "Cost",
+      not_priority = "Not a Priority",
+      nervous = "Nervous to get care",
+      embarrassed = "Embarrassed to seek care",
+      lack_comfort = "Don't feel Comfortable in mental health offices",
+      no_need = "Don't feel like it's needed",
+      bad_experience = "Bad experience",
+      no_insurance = "No insurance",
+      no_nearby = "Nothing Nearby",
+      no_transport = "No transportation",
+      long_wait = "Long wait",
+      none_these = "Non of these"
+      ))
+
+knitr::kable(mental_health_count2, escape = FALSE, caption = "Mental Health Access")
+```
+
+### Mental Health Access by Race
+
+```{r, echo=FALSE, }
+#access by race
+mental_health_table1 <- mental_health_2 %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(), 
+    "Cost" = round(mean(cost == 1, na.rm = TRUE) * 100, 2),
+    "Not Priority" = round(mean(not_priority == 1, na.rm = TRUE) * 100, 2),
+    "Nervous" = round(mean(nervous == 1, na.rm = TRUE) * 100, 2),
+    "Embarrassed" = round(mean(embarrassed == 1, na.rm = TRUE) * 100, 2),
+    "Not Comfortable" = round(mean(lack_comfort == 1, na.rm = TRUE) * 100, 2))
+
+knitr::kable(mental_health_table1, escape = FALSE, caption = "Mental Health Access by Race")
+```
+
+```{r, echo=FALSE}
+mental_health_table_1 <- mental_health_2 %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(), 
+    "Not Needed" = round(mean(no_need == 1, na.rm = TRUE) * 100, 2),
+    "Bad experience" = round(mean(bad_experience == 1, na.rm = TRUE) * 100, 2),
+    "No insurance"= round(mean(no_insurance == 1, na.rm = TRUE) * 100, 2),
+    "Nothing Nearby" = round(mean(no_nearby == 1, na.rm = TRUE) * 100, 2),
+    "No transportation" = round(mean(no_transport == 1, na.rm = TRUE) * 100, 2),
+    "Long wait" = round(mean(long_wait == 1, na.rm = TRUE) * 100, 2),
+    "None of these" = round(mean(none_these == 1, na.rm = TRUE) * 100, 2))
+knitr::kable(mental_health_table_1, escape = FALSE, caption = "Mental Health Access by Race cont.")
+```
+### Mental Health Access by Zip Code Region
+
+```{r, echo=FALSE}
+mental_health_table2 <- mental_health_2 %>%
+  group_by(zip) %>%
+  summarise(
+    Total = n(), 
+    "Cost" = round(mean(cost == 1, na.rm = TRUE) * 100, 2),
+    "Not a Priority" = round(mean(not_priority == 1, na.rm = TRUE) * 100, 2),
+    "Nervous" = round(mean(nervous == 1, na.rm = TRUE) * 100, 2),
+    "Embarrassed" = round(mean(embarrassed == 1, na.rm = TRUE) * 100, 2),
+    "Not Comfortable" = round(mean(lack_comfort == 1, na.rm = TRUE) * 100, 2))
+
+knitr::kable(mental_health_table2, escape = FALSE, caption = "Mental Health Access by Zip")
+```
+
+```{r, echo=FALSE}
+mental_health_table_2 <- mental_health_2 %>%
+  group_by(zip) %>%
+  summarise(
+    Total = n(), 
+    "Not Needed" = round(mean(no_need == 1, na.rm = TRUE) * 100, 2),
+    "Bad experience" = round(mean(bad_experience == 1, na.rm = TRUE) * 100, 2),
+    "No insurance"= round(mean(no_insurance == 1, na.rm = TRUE) * 100, 2),
+    "Nothing Nearby" = round(mean(no_nearby == 1, na.rm = TRUE) * 100, 2),
+    "No transportation" = round(mean(no_transport == 1, na.rm = TRUE) * 100, 2),
+    "Long wait" = round(mean(long_wait == 1, na.rm = TRUE) * 100, 2),
+    "None of these" = round(mean(none_these == 1, na.rm = TRUE) * 100, 2))
+knitr::kable(mental_health_table_2, escape = FALSE, caption = "Mental Health Access by Zip")
+```
+### Mental Health Access by Age Group
+
+```{r, echo=FALSE}
+mental_health_table3 <- mental_health_2 %>%
+  mutate(
+    age = forcats::fct_relevel(
+      age,
+      "Young Adult",
+      "Middle Age",
+      "Elderly",
+      "No Answer"
+    )
+  ) %>%
+  group_by(age) %>%
+  summarise(
+    Total = n(), 
+    "Cost" = round(mean(cost == 1, na.rm = TRUE) * 100, 2),
+    "Not a Priority" = round(mean(not_priority == 1, na.rm = TRUE) * 100, 2),
+    "Nervous to get care" = round(mean(nervous == 1, na.rm = TRUE) * 100, 2),
+    "Embarrassed to seek care" = round(mean(embarrassed == 1, na.rm = TRUE) * 100, 2),
+    "Don't feel Comfortable in mental health offices" = round(mean(lack_comfort == 1, na.rm = TRUE) * 100, 2))
+    
+    
+knitr::kable(mental_health_table3, caption = "Mental Health Access by Age Group: Percentages")
+```
+
+```{r, echo=FALSE}
+mental_health_table3 <- mental_health_2 %>%
+  mutate(
+    age = forcats::fct_relevel(
+      age,
+      "Young Adult",
+      "Middle Age",
+      "Elderly",
+      "No Answer"
+    )
+  ) %>%
+  group_by(age) %>%
+  summarise(
+    Total = n(), 
+    "Don't feel like it's needed" = round(mean(no_need == 1, na.rm = TRUE) * 100, 2),
+    "Bad experience" = round(mean(bad_experience == 1, na.rm = TRUE) * 100, 2),
+    "No insurance"= round(mean(no_insurance == 1, na.rm = TRUE) * 100, 2),
+    "Nothing Nearby" = round(mean(no_nearby == 1, na.rm = TRUE) * 100, 2),
+    "No transportation" = round(mean(no_transport == 1, na.rm = TRUE) * 100, 2),
+    "Long wait" = round(mean(long_wait == 1, na.rm = TRUE) * 100, 2),
+    "None of these" = round(mean(none_these == 1, na.rm = TRUE) * 100, 2))
+
+knitr::kable(mental_health_table3, caption = "Mental Health Access by Age Group: Percentages cont.")
+```
+
+# Teen
+
+```{r, echo=FALSE}
+#recoding
+teen <- CHA_teen %>%
+  mutate(teen = recode(teen, 'No' = '0', 'Yes' = '1', '0' = 'NA')) %>%
+  mutate(alcohol_use = recode(alcohol_use, 'Alcohol use' = '1', '0' = '0')) %>%
+  mutate(bullying = recode(bullying, 'Bullying' = '1', '0' = '0')) %>%
+  mutate(distracted_driving = recode(distracted_driving, 'Distracted driving (texting, others in the car)' = '1', '0' = '0')) %>%
+  mutate(body_image = recode(body_image, 'Eating disorders/body image' = '1', '0' = '0')) %>%
+  mutate(mental_health = recode(mental_health, 'Mental health/suicide risk' = '1', '0' = '0')) %>%
+  mutate(nicotine_use = recode(nicotine_use, 'Nicotine use (smoking, vaping)' = '1', '0' = '0')) %>%
+  mutate(online_predators = recode(online_predators, 'Online predators/exploitation' = '1', '0' = '0')) %>%
+  mutate(skipping_school = recode(skipping_school, 'Skipping/dropping out of school' = '1', '0' = '0')) %>%
+  mutate(screen_time = recode(screen_time, 'Unhealthy screen time/social media use' = '1', '0' = '0')) %>%
+  mutate(safe_sex = recode(safe_sex, 'Unsafe sex/teen pregnancy' = '1', '0' = '0')) %>%
+  mutate(violence = recode(violence, 'Violence' = '1', '0' = '0')) %>%
+  mutate(none = recode(none, 'None of these' = '1', '0' = '0')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"))
+```
+
+```{r, echo=FALSE}
+#summary
+teen_count <- teen %>%
+  filter(teen != "0") %>%
+  pivot_longer(
+    cols = c(teen,	alcohol_use,	bullying,	distracted_driving,	body_image,	mental_health,	nicotine_use,	online_predators,	skipping_school,	screen_time,	safe_sex,	violence,	none),
+    names_to = "Teen",
+    values_to = "Selected") %>%
+  filter(Selected == "1") %>%
+  count(`Teen`, name = "Count")%>%
+  mutate(
+     `Teen` = recode(`Teen`,
+      teen = "Have a Teen at Home",
+      alcohol_use = "Alcohol Use",
+      bullying = "Bullying",
+      distracted_driving = "Distracted Driving",
+      body_image = "Body Image",
+      mental_health = "Mental Health",
+      nicotine_use = "Nicotine Use",
+      online_predators = "Online Predators",
+      skipping_school = "Skipping School",
+      screen_time = "Screen Time",
+      safe_sex = "Sexual Health",
+      violence = "violence",
+      none = "None"
+      )) %>%
+  mutate(
+    `Teen` = forcats::fct_relevel(`Teen`,
+                                "Have a Teen at Home",
+                                "Alcohol Use",
+                                "Bullying",
+                                "Distracted Driving",
+                                "Body Image",
+                                "Mental Health", 
+                                "Nicotine Use",
+                                "Online Predators",
+                                "Skipping School",
+                                "Screen Time",
+                                "Sexual Health",
+                                "violence",
+                                "None")) %>%
+  arrange(Teen)
+
+knitr::kable(teen_count, escape = FALSE, caption = "Housholds with teens and their concerns")
+```
+
+# Children
+Of those who have children, finding childcare and childcare affordability were the top concerns. 
+```{r, echo=FALSE}
+children <- CHA_child %>%
+  mutate(young_child = recode(young_child, 'Yes' = '1', 'No' = '0', '0' = 'NA')) %>%
+  mutate(prepost_natal = recode(prepost_natal, 'Prenatal/postpartum care' = '1', '0' = '0'))%>%
+  mutate(affording_childcare = recode(affording_childcare, 'Resources for affording child care' = '1', '0' = '0')) %>%
+  mutate(finding_childcare = recode(finding_childcare, 'Resources for finding child care' = '1', '0' = '0')) %>%
+  mutate(parenting_skills = recode(parenting_skills, 'Resources for learning parenting skills' = '1', '0' = '0')) %>%
+  mutate(peds = recode(peds, 'Services from my child’s pediatrician/health care provider' = '1', '0' = '0')) %>%
+  mutate(primary_health = recode(primary_health, 'Services from my primary health care provider' = '1', '0' = '0')) %>%
+  mutate(family_friends = recode(family_friends, 'Social support from local family or friends' = '1', '0' = '0')) %>%
+  mutate(local_parents = recode(local_parents, 'Social support from other local parents' = '1', '0' = '0')) %>%
+  mutate(none = recode(none, 'None of these' = '1', '0' = '0')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+
+```
+
+```{r, echo=FALSE}
+#summary
+child_count <- children %>%
+  filter(young_child != "0") %>%
+  pivot_longer(
+    cols = c(young_child,	prepost_natal,	affording_childcare,	finding_childcare,	parenting_skills,	peds,	primary_health,	family_friends,	local_parents,	none),
+    names_to = "Children 0-5",
+    values_to = "Selected") %>%
+  filter(Selected == "1") %>%
+  count(`Children 0-5`, name = "Count")%>%
+  mutate(
+     `Children 0-5` = recode(`Children 0-5`,
+      young_child = "Young Child at Home",
+      prepost_natal = "Pre/Postnatal Care",
+      affording_childcare = "Childcare Affordability",
+      finding_childcare = "Finding Childcare",
+      parenting_skills = "Parenting Skills",
+      peds = "Pediatrician",
+      primary_health = "Primary Care",
+      family_friends = "Help from Family and Friends",
+      local_parents = "Help from Parents",
+      none = "None"
+      )) %>%
+  mutate(
+    `Children 0-5` = forcats::fct_relevel(`Children 0-5`,
+                                "Young Child at Home",
+                                "Pre/Postnatal Care",
+                                "Childcare Affordability",
+                                "Finding Childcare",
+                                "Parenting Skills",
+                                "Pediatrician", 
+                                "Primary Care",
+                                "Help from Family and Friends",
+                                "Help from Parents",
+                                "None")) %>%
+  arrange(`Children 0-5`)
+
+knitr::kable(child_count, escape = FALSE, caption = "Housholds with Children 0-5 and their concerns")
+```
+
+
+# Smoking
+Most people who completed this survey do not use any nicotine products. 73 respondents use nicotine either daily or less than daily.  
+```{r, echo=FALSE}
+smoking <- CHA_smoking %>%
+  mutate(cigarettes = recode(cigarettes, 'Cigarettes' = '1', '0' = '0')) %>%
+  mutate(cigarillos = recode(cigarillos, 'Cigarillos/little cigars' = '1', '0' = '0')) %>%
+  mutate(cigars = recode(cigars, 'Cigars' = '1', '0' = '0')) %>%
+  mutate(pipes = recode(pipes, 'Pipes' = '1', '0' = '0')) %>%
+  mutate(tobacco = recode(tobacco, 'Smokeless tobacco (dip, chewing tobacco, snuff, snus, Zyn)' = '1', '0' = '0')) %>%
+  mutate(vape = recode(vape, 'Vapes/e-cigarettes/mods' = '1', '0' = '0')) %>%
+  mutate(hookah = recode(hookah, 'Water pipes (hookah)' = '1', '0' = '0')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+```
+
+```{r, echo=FALSE}
+#summary of smoking
+smoking_counts <- smoking %>%
+  pivot_longer(
+    cols = c(cigarettes,	cigarillos,	cigars,	pipes,	tobacco,	vape,	hookah),
+    names_to = "Nicotine Use",
+    values_to = "Selected"
+  ) %>%
+  filter(Selected == "1") %>%
+  count(`Nicotine Use`, name = "Count")%>%
+  mutate(
+    `Nicotine Use`= recode(
+      `Nicotine Use`,
+      cigarettes = "Cigarettes",
+      cigarillos = "Cigarillos",
+      cigars = "Cigars",	
+      pipes = "Pipes",
+      tobacco = "Tobacco",	
+      vape = "Vape",	
+      hookah = "Hookah"))
+    
+knitr::kable(smoking_counts, escape = FALSE, caption = "Nicotine Use")
+```
+
+## Nicotine Use by Racial Group
+```{r, echo=FALSE}
+#nicotine use by race
+library(dplyr)
+library(tidyr)
+
+# Count and percentage within race
+smoking_wide <- smoking %>%
+  count(Race, nicotine_use) %>%
+  group_by(Race) %>%
+  mutate(
+    `Race Count` = sum(n),
+    Percent = round(100 * n / `Race Count`, 1),
+    Value = paste0(n, " (", Percent, "%)")
+  ) %>%
+  ungroup() %>%
+  select(Race, `Race Count`, nicotine_use, Value) %>%
+  pivot_wider(
+    names_from = nicotine_use,
+    values_from = Value
+  )
+
+knitr::kable(
+  smoking_wide,
+  caption = "Nicotine Use by Race, n (%)")
+```
+# Physical Activity
+
+```{r, echo=FALSE}
+phys_activity1 <- CHA_phys_where %>%
+  mutate(faith_community = recode(faith_community, 'Faith community location (church grounds)' = '1', '0' = '0')) %>%
+  mutate(phys_therapy = recode(phys_therapy, 'Health care facility/physical therapy' = '1', '0' = '0')) %>%
+  mutate(home_neighborhood = recode(home_neighborhood, 'Home/neighborhood' = '1', '0' = '0')) %>%
+  mutate(private_gym = recode(private_gym, 'Private gym or pool' = '1', '0' = '0')) %>%
+  mutate(public_park = recode(public_park, 'Public park' = '1', '0' = '0')) %>%
+  mutate(public_rec_center = recode(public_rec_center, 'Public recreation center' = '1', '0' = '0')) %>%
+  mutate(trail_greenway = recode(trail_greenway, 'Trails/greenways' = '1', '0' = '0')) %>%
+  mutate(work_exercise = recode(work_exercise, 'Work location' = '1', '0' = '0')) %>%
+  mutate(school_exercise = recode(school_exercise, 'School setting' = '1', '0' = '0')) %>%
+  mutate(shopping_center = recode(shopping_center, 'Shopping center/ mall' = '1', '0' = '0')) %>%
+  mutate(trail_greenway = recode(trail_greenway, 'Trails/greenways' = '1', '0' = '0')) %>%
+  mutate(ymca = recode(ymca, 'YMCA' = '1', '0' = '0')) %>%
+  mutate(none = recode(none, 'None' = '1', '0' = '0')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+
+phys_activity2 <- CHA_phys_activity %>%
+  mutate(lack_motivation = recode(lack_motivation, 'I don’t feel motivated to exercise.' = '1', '0' = '0')) %>%
+  mutate(no_place = recode(no_place, 'I don’t have a good place to exercise.' = '1', '0' = '0')) %>%
+  mutate(lack_childcare = recode(lack_childcare, 'I don’t have anyone to watch my child or other dependent while I exercise.' = '1', '0' = '0')) %>%
+  mutate(expensive = recode(expensive, 'I don’t have enough money to afford exercise opportunities.' = '1', '0' = '0')) %>%
+  mutate(lack_time = recode(lack_time, 'I don’t have enough time to exercise.' = '1', '0' = '0')) %>%
+  mutate(dislike = recode(dislike, 'I don’t like to exercise.' = '1', '0' = '0')) %>%
+  mutate(feel_healthy = recode(feel_healthy, 'I feel healthy without exercising.' = '1', '0' = '0')) %>%
+  mutate(disability = recode(disability, 'I have a physical disability that prevents me from exercising.' = '1', '0' = '0')) %>%
+  mutate(tiering_job = recode(tiering_job, 'My job makes me physically tired.' = '1', '0' = '0')) %>%
+  mutate(tired = recode(tired, 'Other parts of my life make me physically tired.' = '1', '0' = '0')) %>%
+  mutate(none = recode(none, 'None of these' = '1', '0' = '0')) %>%
+  
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+
+```
+
+```{r, echo=FALSE}
+phys_counts <- phys_activity1 %>%
+  pivot_longer(
+    cols = c(faith_community,	phys_therapy,	home_neighborhood,	private_gym,	public_park,	public_rec_center,	school_exercise,	shopping_center,	trail_greenway,	work_exercise,	ymca,	none),
+    names_to = "Physical Activity",
+    values_to = "Selected"
+  ) %>%
+  filter(Selected == "1") %>%
+  count(`Physical Activity`, name = "Count")%>%
+  mutate(
+    `Physical Activity`= recode(
+      `Physical Activity`,
+      faith_community = "Faith Community",
+      phys_therapy = "Physical Therapy",
+      home_neighborhood = "Home/Neighborhood",
+      private_gym = "Private Gym",
+      public_park = "Public Park",
+      public_rec_center = "Public Rec-center",
+      school_exercise = "School",
+      shopping_center = "Shopping Center",
+      trail_greenway = "Greenway/Trails",
+      work_exercise = "Physically Active Job",
+      ymca = "YMCA",
+      none = "None"))
+    
+knitr::kable(phys_counts, escape = FALSE, caption = "Physical Activity")
+```
+
+```{r, echo=FALSE}
+
+phys_table2 <- phys_activity2 %>%
+  pivot_longer(
+    cols = c(lack_motivation,	no_place,	lack_childcare,	expensive,	lack_time,	dislike,	feel_healthy,	disability,	tiering_job,	tired,	none),
+    names_to = "Physical Activity Access",
+    values_to = "Selected"
+  ) %>%
+  filter(Selected == "1") %>%
+  count(`Physical Activity Access`, name = "Count")%>%
+  mutate(
+    `Physical Activity Access`= recode(
+      `Physical Activity Access`,
+      lack_motivation = "Lacking Motivation",
+      no_place = "No Place to Exercise",
+      lack_childcare = "Lacking Childcare",
+      expensive = "Too Expensive",
+      lack_time = "Not Enough Time",
+      dislike = "Don't Like Exercicse",
+      feel_healthy = "I Already Feel Healthy",
+      disability = "Have Disability",
+      tiering_job = "Have a Tiering Job",
+      tired = "Too Tired"))
+    
+knitr::kable(phys_table2, escape = FALSE, caption = "Physical Activity Access")
+```
+
+
+# Healthy Food
+```{r, echo=FALSE, warning=FALSE}
+healthy_food <- CHA_healhty_food %>%
+  mutate(lack_income = recode(lack_income, 'Income' = '1', '0' = '0')) %>%
+  mutate(cost = recode(cost, 'Cost of food' = '1', '0' = '0')) %>%
+  mutate(food_desert = recode(food_desert, 'Lack of food stores in my area' = '1', '0' = '0')) %>%
+  mutate(no_time = recode(no_time, 'Lack of time for cooking/shopping' = '1', '0' = '0')) %>%
+  mutate(lack_transport = recode(lack_transport, 'Lack of transportation' = '1', '0' = '0')) %>%
+  mutate(unable_prepare = recode(unable_prepare, 'Unable to prepare food at home (no working stove, no pots and pans, no access to kitchen)' = '1', '0' = '0')) %>%
+  mutate(lack_knowledge = recode(lack_knowledge, 'Unsure how to prepare healthy food' = '1', '0' = '0')) %>%
+  mutate(none = recode(none, 'None of these' = '1', '0' = '0')) %>%
+  
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+#veggies
+
+veggies <- CHA_veggie %>%
+  mutate(community_garden = recode(community_garden, 'Community garden' = '1', '0' = '0')) %>%
+  mutate(convenience_store = recode(convenience_store, 'Corner store/convenience store (gas station, Dollar General)' = '1', '0' = '0')) %>%
+  mutate(farmer_market = recode(farmer_market, 'Farmers’ market' = '1', '0' = '0')) %>%
+  mutate(food_pantry = recode(food_pantry, 'Food pantry' = '1', '0' = '0')) %>%
+  mutate(grocer = recode(grocer, 'Grocery store (Food Lion, Lowes Foods, WalMart)' = '1', '0' = '0')) %>%
+  mutate(garden = recode(garden, 'Home garden' = '1', '0' = '0')) %>%
+  mutate(road_stand = recode(road_stand, 'Produce/roadside stand' = '1', '0' = '0')) %>%
+  mutate(restaurant = recode(restaurant, 'Restaurant' = '1', '0' = '0')) %>%
+  mutate(no_eat = recode(no_eat, 'Restaurant' = '1', '0' = '0')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+  
+```
+
+```{r, echo=FALSE, warning=FALSE}
+healthy_food_count <- healthy_food %>%
+  pivot_longer(
+    cols = c(cost,	lack_income,	food_desert,	no_time,	lack_transport,	unable_prepare,	lack_knowledge,	none ),
+    names_to = "Healthy Food",
+    values_to = "Selected"
+  ) %>%
+  filter(Selected == "1") %>%
+  count(`Healthy Food`, name = "Count")%>%
+  mutate(
+    `Healthy Food`= recode(
+      `Healthy Food`,
+      cost = "Cost of Food",
+      lack_income = "Insufficiant Income",
+      food_desert = "Food Desert",
+      no_time = "No Time to Cook",	
+      lack_transport = "No Transportation",
+      unable_prepare = "Cannot Cook",
+      lack_knowledge = "Don't Know How to Cook",
+      none = "None" ))
+    
+knitr::kable(healthy_food_count, escape = FALSE, caption = "Healthy Food Access")
+```
+
+```{r, echo=FALSE, warning=FALSE}
+veggies_count <- veggies %>%
+  pivot_longer(
+    cols = c(community_garden,	convenience_store,	farmer_market,	food_pantry,	grocer,	garden,	road_stand,	restaurant,	no_eat),
+    names_to = "Veggies",
+    values_to = "Selected"
+  ) %>%
+  filter(Selected == "1") %>%
+  count(`Veggies`, name = "Count")%>%
+  mutate(
+    `Veggies`= recode(
+      `Veggies`,
+      community_garden = "Community Garden",
+      convenience_store = "Convenience Store",
+      farmer_market = "Farmers Market",
+      food_pantry = "Food Pantry",
+      grocer = "Grocery Store",	
+      garden = "Garden",
+      road_stand = "Road Stand",	
+      restaurant = "Restaurant",
+      no_eat = "Don't Eat Veggies" ))
+    
+knitr::kable(veggies_count, escape = FALSE, caption = "Vegitable Access")
+```
+
+```{r, echo=FALSE, warning=FALSE}
+veggies_consumption <- veggies %>%
+  count(veg_servings, name = "Count") %>%
+  rename(`Vegetable Servings per Day` = veg_servings)
+
+knitr::kable(veggies_consumption, escape = FALSE, caption = "Vegetable Access")
+```
+
+# Medical Care
+
+Medical Care includes Primary and Specialty care. 
+```{r, echo=FALSE}
+primary_care <- CHA_primary_care %>%
+  mutate(not_priority = recode(not_priority, 'Health care is not a priority for me' = '1', '0' = '0')) %>%
+  mutate(nervous = recode(nervous, 'I am nervous about health care' = '1', '0' = '0')) %>%
+  mutate(embarrassed = recode(embarrassed, 'I feel embarrassed about needing health care' = '1', '0' = '0')) %>%
+  mutate(not_comfortable = recode(not_comfortable, 'I don’t feel comfortable/welcome in health care offices' = '1', '0' = '0')) %>%
+  mutate(no_need = recode(no_need, 'I don’t need health care' = '1', '0' = '0')) %>%
+  mutate(bad_experience = recode(bad_experience, 'I have had a bad experience with health care' = '1', '0' = '0')) %>%
+  mutate(no_insurance = recode(no_insurance, 'Lack of insurance' = '1', '0' = '0')) %>%
+  mutate(none_nearby = recode(none_nearby, 'Lack of nearby health care offices' = '1', '0' = '0')) %>%
+  mutate(no_transport = recode(no_transport, 'Lack of transportation' = '1', '0' = '0')) %>%
+  mutate(long_wait = recode(long_wait, 'Long waiting lists' = '1', '0' = '0')) %>%
+  mutate(none = recode(none, 'None of these' = '1', '0' = '0')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+
+```
+
+```{r, echo=FALSE}
+primary_care_count <- primary_care %>%
+pivot_longer(
+    cols = c(not_priority,	nervous,	embarrassed,	not_comfortable,	no_need,	bad_experience,	no_insurance,	none_nearby,	no_transport,	long_wait,	none),
+    names_to = "Primary Care",
+    values_to = "Selected"
+  ) %>%
+  filter(Selected == "1") %>%
+  count(`Primary Care`, name = "Count")%>%
+  mutate(
+    `Primary Care`= recode(
+      `Primary Care`,
+      not_priority = "Not a Priority",
+      nervous = "Nervous",
+      embarrassed = "Embarrassed",
+      not_comfortable = "Not Comfortable",
+      no_need = "Not Needed",
+      bad_experience = "Bad Experience",
+      no_insurance = "No Insurance",
+      none_nearby = "None Nearby",
+      no_transport = "No Transportation",
+      long_wait = "Long Wait Times",
+      none = "No Answer")) %>%
+  mutate(`Primary Care` = forcats::fct_relevel(`Primary Care`,
+                                "Not a Priority",
+                                "Nervous",
+                                "Embarrassed",
+                                "Not Comfortable",
+                                "Not Needed", 
+                                "Bad Experience",
+                                "No Insurance",
+                                "None Nearby",
+                                "No Transportation",
+                                "Long Wait Times",
+                                "No Answer")) %>%
+  arrange(`Primary Care`)
+  
+    
+knitr::kable(primary_care_count, escape = FALSE, caption = "Medical Care Access")
+```
+## Medical Care Access and Opinion by Racial Group
+
+
+```{r, echo=FALSE}
+primary_care_race <- primary_care %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(),
+    "Not a Priority"= round(mean(not_priority == 1, na.rm = TRUE) * 100, 2),
+    "Nervous"= round(mean(nervous == 1, na.rm = TRUE) * 100, 2),
+    "Embarrassed"= round(mean(embarrassed == 1, na.rm = TRUE) * 100, 2),
+    "Not Comfortable" = round(mean(not_comfortable == 1, na.rm = TRUE) * 100, 2),
+    "No Need" = round(mean(no_need == 1, na.rm = TRUE) * 100, 2))
+    
+    
+knitr::kable(
+  primary_care_race,
+  caption = "Medical Care Opinions by Racial Group: Percentages",
+  escape = FALSE
+) 
+```
+
+```{r, echo=FALSE}
+primary_care_race1 <- primary_care %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(),
+    "Bad Experience" = round(mean(bad_experience == 1, na.rm = TRUE) * 100, 2),
+    "No Insurance" = round(mean(no_insurance == 1, na.rm = TRUE) * 100, 2),
+    "None Nearby" = round(mean(none_nearby == 1, na.rm = TRUE) * 100, 2),
+    "No Transportation" = round(mean(no_transport == 1, na.rm = TRUE) * 100, 2),
+    "Long Wait Times" = round(mean(long_wait == 1, na.rm = TRUE) * 100, 2),
+    "No Answer" = round(mean(none == 1, na.rm = TRUE) * 100, 2))
+knitr::kable(
+  primary_care_race1,
+  caption = "Medical Care Opinions by Racial Group: Percentages cont.",
+  escape = FALSE
+) 
+```
+# Dental Care
+
+```{r, echo=FALSE}
+dental_care <- CHA_dental %>%
+  mutate(cost = recode(cost, 'Cost of services' = '1', '0' = '0')) %>%
+  mutate(not_priority = recode(not_priority, 'Dental care is not a priority for me' = '1', '0' = '0')) %>%
+  mutate(nervous = recode(nervous, 'I am nervous about dental care' = '1', '0' = '0')) %>%
+  mutate(embarrassed = recode(embarrassed, 'I feel embarrassed about needing dental care' = '1', '0' = '0')) %>%
+  mutate(no_need = recode(no_need, 'I don’t need dental care' = '1', '0' = '0')) %>%
+  mutate(bad_experience = recode(bad_experience, 'I have had a bad experience with dental care' = '1', '0' = '0')) %>%
+  mutate(no_insurance = recode(no_insurance, 'Lack of insurance' = '1', '0' = '0')) %>%
+  mutate(none_nearby = recode(none_nearby, 'Lack of nearby dental offices' = '1', '0' = '0')) %>%
+  mutate(no_transport = recode(no_transport, 'Lack of transportation' = '1', '0' = '0')) %>%
+  mutate(long_wait = recode(long_wait, 'Long waiting lists' = '1', '0' = '0')) %>%
+  mutate(none = recode(none, 'None of these' = '1', '0' = '0')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+  
+View(dental_care)
+```
+
+```{r, echo=FALSE}
+dental_care_table1 <- dental_care %>%
+  pivot_longer(
+    cols = c(cost,	not_priority,	nervous,	embarrassed,	lack_comfort,	no_need,	bad_experience,	no_insurance,	none_nearby,
+             no_transport,	long_wait,	none),
+    names_to = "Dental Care",
+    values_to = "Selected") %>%
+  filter(Selected == "1") %>%
+  count(`Dental Care`, name = "Count")%>%
+  mutate(
+    `Dental Care`= recode(
+      `Dental Care`,
+      cost = "Cost",
+      not_priority = "Not a Priority",
+      nervous = "Nervous",
+      embarrassed = "Embarrassed",
+      lack_comfort = "Not Comfortable",
+      no_need = "Not Needed",
+      bad_experience = "Bad Experience",
+      no_insurance = "No Insurance",
+      none_nearby = "None Nearby",
+      no_transport = "No Transportation",
+      long_wait = "Long Wait Times",
+      none = "No Answer"))
+
+  
+knitr::kable(dental_care_table1, escape = FALSE, caption = "Dental Care Access")
+```
+
+## Dental Care Access by Racial Group
+
+```{r,echo=FALSE}
+dental_care_race <- dental_care %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(),
+    "Cost" = round(mean(cost == 1, na.rm = TRUE) * 100, 2),
+    "Not a Priority"= round(mean(not_priority == 1, na.rm = TRUE) * 100, 2),
+    "Nervous"= round(mean(nervous == 1, na.rm = TRUE) * 100, 2),
+    "Embarrassed"= round(mean(embarrassed == 1, na.rm = TRUE) * 100, 2),
+    "Not Comfortable" = round(mean(lack_comfort == 1, na.rm = TRUE) * 100, 2))
+    
+    
+    
+knitr::kable(dental_care_race, caption = "Dental Care Opinions by Racial Group: Percentages")
+```
+
+```{r, echo=FALSE}
+dental_care_race1 <- dental_care %>%
+  group_by(Race) %>%
+  summarise(
+    Total = n(),
+    "No Need" = round(mean(no_need == 1, na.rm = TRUE) * 100, 2),
+    "Bad Experience" = round(mean(bad_experience == 1, na.rm = TRUE) * 100, 2),
+    "No Insurance" = round(mean(no_insurance == 1, na.rm = TRUE) * 100, 2),
+    "None Nearby" = round(mean(none_nearby == 1, na.rm = TRUE) * 100, 2),
+    "No Transportation" = round(mean(no_transport == 1, na.rm = TRUE) * 100, 2),
+    "Long Wait Times" = round(mean(long_wait == 1, na.rm = TRUE) * 100, 2),
+    "No Answer" = round(mean(none == 1, na.rm = TRUE) * 100, 2))
+knitr::kable(dental_care_race1, caption = "Dental Care Opinions by Racial Group: Percentages")
+```
+
+
+# Logistic Regression of the top five Quality of Life Indicators
+
+
+```{r, echo=FALSE}
+# Create analysis dataset
+multivar_model <- CHA_qual_life %>%
+  filter(
+    Race != "Asian",
+    Race != "American Indian Alaska Native",
+    insurance != "0",
+    insurance != "Tricare",
+    insurance != "Unsure",
+    insurance != "Other - Write In",
+    age != "No Answer"
+  )
+
+# Set reference categories
+multivar_model$Race <- relevel(
+  factor(multivar_model$Race),
+  ref = "White"
+)
+
+multivar_model$zip <- relevel(
+  factor(multivar_model$zip),
+  ref = "3"
+)
+
+multivar_model$insurance <- relevel(
+  factor(multivar_model$insurance),
+  ref = "Private insurance (BCBS, United)"
+)
+
+# Change age reference group to Elderly
+multivar_model$age <- relevel(
+  factor(multivar_model$age),
+  ref = "Elderly"
+)
+
+
+run_multivar <- function(outcome, caption_text) {
+
+  formula <- as.formula(
+    paste(outcome, "~ Race + zip + insurance + age")
+  )
+
+  model <- glm(
+    formula,
+    data = multivar_model,
+    family = binomial
+  )
+
+  tbl_regression(
+    model,
+    exponentiate = TRUE
+  ) %>%
+    bold_labels() %>%
+    modify_caption(caption_text) %>%
+    modify_footnote(
+      estimate ~ "Odds ratios; White respondents, Zip Code Region 3, Middle Age, and Private Insurance respondents are the reference groups."
+    ) %>%
+    as_kable_extra() %>%
+    kable_styling(
+      font_size = 8,
+      latex_options = c("hold_position", "scale_down")
+    )
+}
+```
+The results for the Elder Disability Care show no significant difference within racial group, zip code region, or insurance type. This means each racial group has the same odds of having chosen Elder Disability Care as their top concern even after controlling for other variables such as zip code, age, and insurance status. Even thoug Hispanics are seen to have lower odds of choosing it when compared to white respondents this difference is not statistically significant. However, Young Adults had 66% lower odds of voting for Elder Disability Care when compared to those who are Elderly when all other factors are held constant. Age seems to be the main factor in the odds of choosing Elder Disability Care.
+
+Insurance had a significant impact on the odds of choosing Dental Care Access. Those who are on Medicaid had 103% higher odds of choosing Dental Care Access when compared with those who have Private Insurance. Those who don't have insurance had 293% higher odds of choosing Dental Care Access when compared with those who have Private Insurance. Those on Medicare did not show a significant difference. This means that insurance type is the leading decision making factor when choosing Dental Care Access. Race, age, and zip code region do not play an impactful part in choosing this quality of life indicator. 
+
+There is a significant difference between the odds of choosing Employment Services between racial groups and insurance status. Those who are black showed 98% higher odds of choosing Employment Services when compared with white. Those who are on Medicaid showed 64% lower odds of choosing Employment Services when compared with those who have Private insurance.
+
+Those who are white are 108% more likely than those who are black to choose Mental Care Access when zip code, insurance, age, and mental health disorder status are held constant. Those who have a mental health disorder have 304% odds of choosing Mental Health Care Access when compared with those who do not have a mental health disorder. 
+```{r,echo=FALSE}
+run_multivar(
+  "elder_disability_care",
+  "Multivariable logisitic Regression of Elder Disability Care by Race, Zip Code Region, and Insurance Type"
+)
+```
+
+  
+```{r, echo=FALSE}
+run_multivar(
+  "dental_access",
+  "Multivariable Logistic Regression of Dental Care Access by Race, Zip Code Region, and Insurance Type"
+)
+```
+
+
+```{r, echo=FALSE}
+run_multivar(
+  "employment_services",
+  "Multivariable Logistic Regression of Employment Services by Race, Zip Code Region, and Insurance Type"
+)
+```
+
+
+```{r, echo=FALSE}
+run_multivar(
+  "medical_access",
+  "Multivariable Logistic Regression of Medical Access by Race, Zip Code Region, and Insurance Type"
+)
+```
+
+```{r, echo=FALSE}
+
+CHA_qual_life$mental_health_disorder <- CHA_suicide$mental_health_disorder
+
+multivar_model2 <- CHA_qual_life %>%
+  filter(
+    Race != "Asian",
+    Race != "American Indian Alaska Native",
+    insurance != "0",
+    insurance != "Tricare",
+    insurance != "Unsure",
+    insurance != "Other - Write In",
+    age != "No Answer"
+  )
+
+# Set reference categories
+multivar_model2$Race <- relevel(
+  factor(multivar_model2$Race),
+  ref = "White"
+)
+
+multivar_model2$zip <- relevel(
+  factor(multivar_model2$zip),
+  ref = "3"
+)
+
+multivar_model2$insurance <- relevel(
+  factor(multivar_model2$insurance),
+  ref = "Private insurance (BCBS, United)"
+)
+
+# Change age reference group to Elderly
+multivar_model2$age <- relevel(
+  factor(multivar_model2$age),
+  ref = "Elderly"
+)
+
+multivar_model2$mental_health_disorder <- relevel(
+      factor(multivar_model2$mental_health_disorder),
+      ref = "No"
+)
+mental_health_model <- glm(
+  mental_care_access ~ Race + zip + insurance + age + mental_health_disorder,
+  data = multivar_model2,
+  family = binomial
+)
+
+ tbl_regression(
+    mental_health_model,
+    exponentiate = TRUE
+  ) %>%
+    bold_labels() %>%
+    modify_caption("Multivariable Logistic Regression of Mental Care Access by Race, Zip Code Region, Insurance Type, and mental health status") %>%
+    modify_footnote(
+      estimate ~ "Odds ratios; White respondents, Zip Code Region 3, Middle Age, No Mental Disorder, and Private Insurance respondents are the reference groups."
+    ) %>%
+    as_kable_extra() %>%
+    kable_styling(
+      font_size = 8,
+      latex_options = c("hold_position", "scale_down")
+    )
+```
+
+
+\newpage
+# References
+[U.S. Census Bureau. (n.d.). rockingham county nc - Census Bureau Search.] (https://data.census.gov/all?q=rockingham+county+nc) 
+
+# Emergency Preparedness
+
+```{r, echo=FALSE, include=FALSE}
+#recoding
+emergency_prep <- CHA_emergency %>%
+  mutate(batteries = recode(batteries, 'Batteries' = '1', '0' = '0')) %>%
+  mutate(blankets = recode(blankets, 'Blankets' = '1', '0' = '0')) %>%
+  mutate(water = recode(water, 'Drinking water for at least 3 days' = '1', '0' = '0')) %>%
+  mutate(fire_plan = recode(fire_plan, 'Fire evacuation plan' = '1', '0' = '0')) %>%
+  mutate(first_aid_kit = recode(first_aid_kit, 'First aid kit' = '1', '0' = '0')) %>%
+  mutate(flashlight = recode(flashlight, 'Flashlight' = '1', '0' = '0')) %>%
+  mutate(can_opener = recode(can_opener, 'Non-electric can opener' = '1', '0' = '0')) %>%
+  mutate(stable_food = recode(stable_food, 'Non-perishable food for at least 3 days' = '1', '0' = '0')) %>%
+  mutate(power_bank = recode(power_bank, 'Power bank to charge devices like cell phones' = '1', '0' = '0'))%>%
+  mutate(prescription_meds = recode(prescription_meds, 'Prescription medication for at least 3 days' = '1', '0' = '0')) %>%
+  mutate(radio = recode(radio, 'Radio powered by batteries, power bank, solar charging, or hand cranking' = '1', '0' = '0'))%>%
+  mutate(tornado_plan = recode(tornado_plan, 'Tornado sheltering plan' = '1', '0' = '0')) %>%
+  mutate(newspaper = recode(newspaper, 'Newspaper' = '1', '0' = '0')) %>%
+  mutate(online = recode(online, 'Online news site' = '1', '0' = '0')) %>%
+  mutate(radio_news = recode(radio_news, 'Radio' = '1', '0' = '0')) %>%
+  mutate(roco_alert = recode(roco_alert, 'RoCo Alert Now (emergency text/call system)' = '1', '0' = '0')) %>%
+  mutate(phone_app = recode(phone_app, 'Smartphone app' = '1', '0' = '0')) %>%
+  mutate(social_media = recode(social_media, 'Social media (Facebook, etc.)' = '1', '0' = '0')) %>%
+  mutate(tv_news = recode(tv_news, 'TV news' = '1', '0' = '0')) %>%
+  mutate(word_of_mouth = recode(word_of_mouth, 'Word of mouth' = '1', '0' = '0'))%>%
+  mutate(none = recode(none, 'None of these' = '1', '0' = '0')) %>%
+  #recoding age
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  #zip and live here status recode
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  #race recode
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  #making a race column
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+
+```
+
+
+
+```{r, echo=FALSE, include=FALSE}
+emergency_count_26 <- emergency_prep %>%
+  pivot_longer(
+    cols = c(
+      batteries, blankets, water, fire_plan,
+      first_aid_kit, flashlight, can_opener,
+      stable_food, power_bank, prescription_meds,
+      radio, tornado_plan
+    ),
+    names_to = "Emergency_Plan",
+    values_to = "Selected"
+  ) %>%
+  filter(Selected == "1") %>%
+  count(Emergency_Plan, name = "Count") %>%
+  mutate(
+    Percent = round(100 * Count / nrow(emergency_prep), 1),
+    Emergency_Plan = recode(
+      Emergency_Plan,
+      batteries = "Batteries",
+      blankets = "Blankets",
+      water = "Water",
+      fire_plan = "Fire Plan",
+      first_aid_kit = "First Aid Kit",
+      flashlight = "Flashlight",
+      can_opener = "Can Opener",
+      stable_food = "Food",
+      power_bank = "Power Bank",
+      prescription_meds = "Prescriptions",
+      radio = "Radio",
+      tornado_plan = "Tornado Plan"
+    )
+  )
+#View(emergency_prep_23)
+
+
+knitr::kable(
+  emergency_count,
+  escape = FALSE,
+  caption = "Emergency Preparedness: Summary"
+)
+```
