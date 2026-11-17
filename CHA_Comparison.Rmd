@@ -41,6 +41,7 @@ library(RColorBrewer)
 library(gtsummary)
 library(kableExtra)
 library(stringr)
+library(broom.helpers)
 
 #loading in documents
 
@@ -394,6 +395,8 @@ knitr::kable(
 
 ```
 
+\newpage
+
 ### Income per Household by Racial/Ethnic Group
 
 ```{r, echo=FALSE}
@@ -658,6 +661,8 @@ knitr::kable(
 )
 ```
 
+\newpage
+
 ## Job Status
 
 ```{r, echo=FALSE}
@@ -809,6 +814,8 @@ knitr::kable(
   caption = "Insurance Type by Race 2023 and 2026"
 )
 ```
+
+\newpage
 
 ## Zip Code Region
 
@@ -993,7 +1000,7 @@ knitr::kable(
   caption = "Age Demographic 2023 & 2026"
 )
 ```
-
+\newpage
 ## Gender
 
 ```{r, echo=FALSE}
@@ -1101,7 +1108,7 @@ knitr::kable(
   caption = "Percent of Each Race: Improvement 2023"
 )
 ```
-
+\newpage
 ```{r, echo=FALSE}
 qual_life_table_26 <- CHA_qual_life %>%
   group_by(Race) %>%
@@ -1146,7 +1153,7 @@ knitr::kable(
 )
 
 ```
-
+\newpage
 # Internet
 
 ```{r, echo=FALSE}
@@ -1417,7 +1424,7 @@ knitr::kable(
   caption = "Nicotine Use by Race, n (%)"
 )
 ```
-
+\newpage
 # Physical Activity
 
 ```{r, echo=FALSE}
@@ -1708,6 +1715,7 @@ knitr::kable(
   caption = "Vegetable Consumption"
 )
 ```
+\newpage
 
 # Mental Health Disorder
 
@@ -2628,8 +2636,6 @@ ggplot(
 
 
 ```
-
-\newpage
 
 ## Logistic Regression: Medical Care Access by Zip-code, Year, and Racial/Ethnic Group
 

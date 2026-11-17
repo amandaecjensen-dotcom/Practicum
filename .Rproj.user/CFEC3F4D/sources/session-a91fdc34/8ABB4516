@@ -1,0 +1,31 @@
+{
+    "id": "8ABB4516",
+    "path": "~/Desktop/Practicum/Rstudio/focusgroup.Rmd",
+    "project_path": "focusgroup.Rmd",
+    "type": "r_markdown",
+    "hash": "2811679388",
+    "contents": "",
+    "dirty": false,
+    "created": 1794928395785.0,
+    "source_on_save": false,
+    "relative_order": 3,
+    "properties": {
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "178,0",
+        "scrollLine": "154",
+        "rmdVisualMode": "true",
+        "rmdVisualCollapsedChunks": "",
+        "rmdVisualModeLocation": "10159:4001",
+        "rmdVisualWrapConfigured": "true",
+        "docOutlineVisible": "1"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1794930056,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1794930056224,
+    "read_only": false,
+    "read_only_alternatives": []
+}

@@ -1,5 +1,5 @@
 ---
-title: "CHA Comparisons"
+title: "Latino Network Focus Group"
 output:
   pdf_document:
     toc: true
@@ -175,81 +175,238 @@ CHA_qual_life <- CHA_qual_life %>%
     hispanic == 1 ~ "Hispanic",
     mid_east == 1 ~ "Middle Eastern"
   ))
-View(CHA_qual_life)
 ```
+
+\newpage
+
+# Demographics
+
+There were a total of 11 participants of the focus group. There were seven female and four male between the ages of 22 to 38. The majority of participants live in the 27320 zip code which is the Reidsville Wentworth area.
+
+```{r, echo=FALSE}
+focus_group <- data.frame(
+  age = c(36,38,27,34,27,26,22,34,33,31,38),
+  gender = c('Female', 'Male', 'Male', 'Male', 'Female','Female', 'Male', 'Female', 'Female', 'Female', 'Female'),
+  zip = c('27320','27048','27320','27320','27320','27320','27409','27048','27320','27320','27288')
+)
+
+
+knitr::kable(focus_group, caption = "RCLN Survey: Demographics")
+```
+
+\newpage
+
+# Summary
+
+![Word Map: Focus Group](/Users/amandajensen/Desktop/Practicum/Rstudio/wordcloud.png) <br />
+
+A common theme throughout the focus group was accessing correctly translated information, programs, and services. This would include services such as library story time, health care clinics, social services, career services, educational opportunities, community gardens, and community events. Access to social services for those who are undocumented or going through the immigration process was also emphasized. It was expressed that having a Spanish speaking host would be beneficial for these services and programs. Cost, lack of insurance, transportation, discrimination, and wait times were common themes surrounding barriers to health care including dental and mental health. Concerns about discrimination and ICE were shared as an overarching concern when asked about community belonging and inclusion. These concerns about ICE were also shared as a barrier to receiving health care.
+
+These themes can be corroborated within the Community Health Opinion Survey Data which has been included below.
+
+<br />
+
+# Quality of Life
+
+In the Community Health Opinion Survey there were 29 respondents who identified as Hispanic. Similar to the focus group, they cited medical access and discrimination as top issues. From the focus group we are able to ascertain that ICE is a big concern for the Hispanic population which creates a barrier to care along with a social barrier. They also cited the lack of proper translation or Spanish options for community services as a social barrier and barrier to medical care.
+
+\newpage
 
 ```{r, echo=FALSE}
 qual_life_table_full <- CHA_qual_life %>%
-  group_by(Race) %>%
-  summarise(
-    Total = n(),
-    anti_discrimination_percent = round(mean(anti_discrimination == 1, na.rm = TRUE) * 100, 2),
-    elder_disability_care = round(mean(elder_disability_care == 1, na.rm = TRUE) * 100, 2),
-    chronic_disease_prev = round(mean(chronic_disease_prev == 1, na.rm = TRUE) * 100, 2),
-    dental_access = round(mean(dental_access == 1, na.rm = TRUE) * 100, 2),
-    edu_support = round(mean(edu_support == 1, na.rm = TRUE) * 100, 2),
-    Emergency_prep = round(mean(Emergency_prep == 1, na.rm = TRUE) * 100, 2),
-    employment_services = round(mean(employment_services == 1, na.rm = TRUE) * 100, 2),
-    healthy_eating_resources = round(mean(healthy_eating_resources == 1, na.rm = TRUE) * 100, 2),
-    housing_affordability = round(mean(housing_affordability == 1, na.rm = TRUE) * 100, 2),
-    medical_access = round(mean(medical_access == 1, na.rm = TRUE) * 100, 2),
-    mental_care_access = round(mean(mental_care_access == 1, na.rm = TRUE) * 100, 2),
-    nicotine_quitting = round(mean(nicotine_quitting == 1, na.rm = TRUE) * 100, 2),
-    parenting_resources = round(mean(parenting_resources == 1, na.rm = TRUE) * 100, 2),
-    physical_activity_opportunities = round(mean(physical_activity_opportunities == 1, na.rm = TRUE) * 100, 2),
-    pollution_prev = round(mean(pollution_prev == 1, na.rm = TRUE) * 100, 2),
-    public_trans = round(mean(public_trans == 1, na.rm = TRUE) * 100, 2),
-    sexual_health = round(mean(sexual_health == 1, na.rm = TRUE) * 100, 2),
-    social_opportunities = round(mean(social_opportunities == 1, na.rm = TRUE) * 100, 2),
-    substanceuse_prevention = round(mean(substanceuse_prevention == 1, na.rm = TRUE) * 100, 2),
-    vehicle_safety = round(mean(vehicle_safety == 1, na.rm = TRUE) * 100, 2),
-    violence_prev = round(mean(violence_prev == 1, na.rm = TRUE) * 100, 2),
-    youth_engagement = round(mean(youth_engagement == 1, na.rm = TRUE) * 100, 2),
-    .groups = "drop"
-  )
-
-top5_issues <- qual_life_table_full %>%
+  filter(Race == "Hispanic") %>%
   pivot_longer(
-    cols = -c(Race, Total),
-    names_to = "Issue",
-    values_to = "Percent"
+    cols = c(
+      anti_discrimination,
+      elder_disability_care,
+      chronic_disease_prev,
+      dental_access,
+      edu_support,
+      Emergency_prep,
+      employment_services,
+      healthy_eating_resources,
+      housing_affordability,
+      medical_access,
+      mental_care_access,
+      nicotine_quitting,
+      parenting_resources,
+      physical_activity_opportunities,
+      pollution_prev,
+      public_trans,
+      sexual_health,
+      social_opportunities,
+      substanceuse_prevention,
+      vehicle_safety,
+      violence_prev,
+      youth_engagement
+    ),
+    names_to = "Quality of Life",
+    values_to = "Selected"
   ) %>%
-  group_by(Race) %>%
-   filter(Race != "Asian",
-         Race != "American Indian Alaska Native",
-         Race != "White",
-         Race != "Black",
-         Race != "NA") %>%
-  slice_max(order_by = Percent, n = 5) %>%
-  arrange(Race, desc(Percent)) %>%
-  mutate(`Issue` = recode(`Issue`, 
-                        anti_discrimination_percent = "Anti Discrimination",
-                        elder_disability_care = "Elder Disability Care",
-                        chronic_disease_prev = "Chronic Disease Prevention",
-                        dental_access = "Dental Access",
-                        edu_support = "Educational Support",
-                        Emergency_prep = "Emergency Preperation",
-                        employment_services = "Employment Services",
-                        healthy_eating_resources = "Healthy Eating Resources",
-                        housing_affordability = "Housing Affordability",
-                        medical_access = "Medical Access",
-                        mental_care_access = "Mental Care Access",
-                        nicotine_quitting = "Quitting Nicotine",
-                        parenting_resources = "Parenting Resources",
-                        physical_activity_opportunities = "Physical Activity Opportunities",
-                        pollution_prev = "Pollution Prevention",
-                        public_trans = "Public Transportation",
-                        sexual_health = "Sexual Health",
-                        social_opportunities = "Social Opportunities",
-                        substanceuse_prevention = "Substance use Prevention",
-                        vehicle_safety = "Vehicel Safety",
-                        violence_prev = "Violence Prevention",
-                        youth_engagement = "Youth Engement Opportunities"))
+  filter(Selected == "1") %>%
+  mutate(
+    `Quality of Life` = recode(
+      `Quality of Life`,
+      anti_discrimination = "Anti Discrimination",
+      elder_disability_care = "Elder Disability Care",
+      chronic_disease_prev = "Chronic Disease Prevention",
+      dental_access = "Dental Care Access",
+      edu_support = "Educational Support",
+      Emergency_prep = "Emergency Prep",
+      employment_services = "Employment Services",
+      healthy_eating_resources = "Healthy Eating Resources",
+      housing_affordability = "Affordable Housing",
+      medical_access = "Medical Access",
+      mental_care_access = "Mental Care Access",
+      nicotine_quitting = "Nicotine Quitting",
+      parenting_resources = "Parenting Resources",
+      physical_activity_opportunities = "Physical Activity Opportunities",
+      pollution_prev = "Pollution Prevention",
+      public_trans = "Public Transportation",
+      sexual_health = "Sexual Health",
+      social_opportunities = "Social Opportunities",
+      substanceuse_prevention = "Substance Use Prevention",
+      vehicle_safety = "Vehicle Safety",
+      violence_prev = "Violence Prevention",
+      youth_engagement = "Youth Engagement"
+    )
+  ) %>%
+  count(`Quality of Life`, name = "Count", .drop = FALSE) %>%
+  arrange(desc(Count))
 
-knitr::kable(top5_issues, caption = "Top Five Issues for each Race")
+
+knitr::kable(
+  qual_life_table_full,
+  caption = "Quality of Life Among Hispanic Respondents")
 
 ```
-# Medical Care
+
+# Dental Care
+
+Dental Care access was in the top 5 quality of life options among Hispanics in the Community Health Opinion Survey. The table below shows that cost is the greatest barrier to dental care which was also expressed by the focus group. Other issues shared within the focus group was long wait times even in the case of a dental emergency.
+
+```{r, echo=FALSE}
+dental_care <- CHA_dental %>%
+  mutate(cost = recode(cost, 'Cost of services' = '1', '0' = '0')) %>%
+  mutate(not_priority = recode(not_priority, 'Dental care is not a priority for me' = '1', '0' = '0')) %>%
+  mutate(nervous = recode(nervous, 'I am nervous about dental care' = '1', '0' = '0')) %>%
+  mutate(embarrassed = recode(embarrassed, 'I feel embarrassed about needing dental care' = '1', '0' = '0')) %>%
+  mutate(no_need = recode(no_need, 'I don’t need dental care' = '1', '0' = '0')) %>%
+  mutate(bad_experience = recode(bad_experience, 'I have had a bad experience with dental care' = '1', '0' = '0')) %>%
+  mutate(no_insurance = recode(no_insurance, 'Lack of insurance' = '1', '0' = '0')) %>%
+  mutate(none_nearby = recode(none_nearby, 'Lack of nearby dental offices' = '1', '0' = '0')) %>%
+  mutate(no_transport = recode(no_transport, 'Lack of transportation' = '1', '0' = '0')) %>%
+  mutate(long_wait = recode(long_wait, 'Long waiting lists' = '1', '0' = '0')) %>%
+  mutate(none = recode(none, 'None of these' = '1', '0' = '0')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+  
+```
+
+```{r, echo=FALSE}
+#View(dental_care)
+dental_care_table1 <- dental_care %>%
+  filter(Race == "Hispanic") %>%
+  pivot_longer(
+    cols = c(cost,not_priority,	nervous,	embarrassed,	lack_comfort,	no_need,	bad_experience,	no_insurance,	none_nearby,
+             no_transport,	long_wait,	none),
+    names_to = "Dental Care",
+    values_to = "Selected") %>%
+  filter(Selected == "1") %>%
+  mutate(
+    `Dental Care`= recode(
+      `Dental Care`,
+      cost = "Cost",
+      not_priority = "Not a Priority",
+      nervous = "Nervous",
+      embarrassed = "Embarrassed",
+      lack_comfort = "Not Comfortable",
+      no_need = "Not Needed",
+      bad_experience = "Bad Experience",
+      no_insurance = "No Insurance",
+      none_nearby = "None Nearby",
+      no_transport = "No Transportation",
+      long_wait = "Long Wait Times",
+      none = "No Answer")) %>%
+    count(`Dental Care`, name = "Count", .drop = FALSE) %>%
+  arrange(desc(Count))
+
+  
+knitr::kable(dental_care_table1, escape = FALSE, caption = "Dental Care Access Among Hispanic Respondents")
+```
+
+# Medical Care Access
+
+Lack of insurance was cited as a barrier to care within both the Community Health Opinion Survey and the focus group. Long wait times was also mentioned within both.
+
+```{r, echo=FALSE}
+primary_care <- CHA_primary_care %>%
+  mutate(not_priority = recode(not_priority, 'Health care is not a priority for me' = '1', '0' = '0')) %>%
+  mutate(nervous = recode(nervous, 'I am nervous about health care' = '1', '0' = '0')) %>%
+  mutate(embarrassed = recode(embarrassed, 'I feel embarrassed about needing health care' = '1', '0' = '0')) %>%
+  mutate(not_comfortable = recode(not_comfortable, 'I don’t feel comfortable/welcome in health care offices' = '1', '0' = '0')) %>%
+  mutate(no_need = recode(no_need, 'I don’t need health care' = '1', '0' = '0')) %>%
+  mutate(bad_experience = recode(bad_experience, 'I have had a bad experience with health care' = '1', '0' = '0')) %>%
+  mutate(no_insurance = recode(no_insurance, 'Lack of insurance' = '1', '0' = '0')) %>%
+  mutate(none_nearby = recode(none_nearby, 'Lack of nearby health care offices' = '1', '0' = '0')) %>%
+  mutate(no_transport = recode(no_transport, 'Lack of transportation' = '1', '0' = '0')) %>%
+  mutate(long_wait = recode(long_wait, 'Long waiting lists' = '1', '0' = '0')) %>%
+  mutate(none = recode(none, 'None of these' = '1', '0' = '0')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+
+```
+
+Medical Care includes Primary and Specialty care.
+
 ```{r, echo=FALSE}
 primary_care <- CHA_primary_care %>%
   mutate(not_priority = recode(not_priority, 'Health care is not a priority for me' = '1', '0' = '0')) %>%
@@ -293,48 +450,185 @@ primary_care <- CHA_primary_care %>%
 ```
 
 ```{r, echo=FALSE}
-primary_care_race <- primary_care %>%
-  group_by(Race) %>%
-  filter(Race != "Asian",
-         Race != "American Indian Alaska Native",
-         Race != "White",
-         Race != "Black",
-         Race != "NA") %>%
-  summarise(
-    Total = n(),
-    "Not a Priority"= round(mean(not_priority == 1, na.rm = TRUE) * 100, 2),
-    "Nervous"= round(mean(nervous == 1, na.rm = TRUE) * 100, 2),
-    "Embarrassed"= round(mean(embarrassed == 1, na.rm = TRUE) * 100, 2),
-    "Not Comfortable" = round(mean(not_comfortable == 1, na.rm = TRUE) * 100, 2),
-    "No Need" = round(mean(no_need == 1, na.rm = TRUE) * 100, 2))
-    
-    
+
+primary_care_count <- primary_care %>%
+  filter(Race == "Hispanic") %>%
+  pivot_longer(
+    cols = c(
+      not_priority, nervous, embarrassed, not_comfortable,
+      no_need, bad_experience, no_insurance, none_nearby,
+      no_transport, long_wait, none
+    ),
+    names_to = "Medical Care",
+    values_to = "Selected"
+  ) %>%
+  filter(Selected == "1") %>%
+  mutate(
+    `Medical Care` = recode(
+      `Medical Care`,
+      not_priority = "Not a Priority",
+      nervous = "Nervous",
+      embarrassed = "Embarrassed",
+      not_comfortable = "Not Comfortable",
+      no_need = "Not Needed",
+      bad_experience = "Bad Experience",
+      no_insurance = "No Insurance",
+      none_nearby = "None Nearby",
+      no_transport = "No Transportation",
+      long_wait = "Long Wait Times",
+      none = "No Answer"
+    ),
+    `Medical Care` = factor(
+      `Medical Care`,
+      levels = c(
+        "Not a Priority",
+        "Nervous",
+        "Embarrassed",
+        "Not Comfortable",
+        "Not Needed",
+        "Bad Experience",
+        "No Insurance",
+        "None Nearby",
+        "No Transportation",
+        "Long Wait Times",
+        "No Answer"
+      )
+    )
+  ) %>%
+  count(`Medical Care`, name = "Count", .drop = FALSE) %>%
+   arrange(desc(Count))
+
 knitr::kable(
-  primary_care_race,
-  caption = "Medical Care Opinions: Percentages",
-  escape = FALSE
-) 
+  primary_care_count,
+  caption = "Medical Care Access Among Hispanic Respondents"
+)
+```
+
+# Mental Health
+
+The issues shared from the focus group surrounding access to mental health care were the high costs and lack of insurance. This is also the top two barriers shared within the Community Health Opinion Survey. Other barriers shared by those in the focus group were a disregard for mental health within the community and lack of knowledge surrounding available options. For improvements they suggested providing free resources with Hispanic representation.
+
+```{r, echo=FALSE}
+#recoding
+mental_health <- CHA_suicide %>%
+  mutate(mental_health_disorder = recode(mental_health_disorder, 'Yes' = '1', 'No' = '0', '0'= "NA")) %>%
+  mutate(suicide_attempt = recode(suicide_attempt, 'Yes' = '1', 'No' = '0', '0' = 'NA')) %>%
+  mutate(services_available = recode(services_available, 'Yes' = '1', 'No' = '0', '0' = 'NA')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+
+mental_health_2 <- CHA_mental %>%
+  mutate(cost = recode(cost, 'Cost of services' = '1', '0' = '0')) %>%
+  mutate(not_priority = recode(not_priority, 'Mental health care is not a priority for me' = '1', '0' = '0')) %>%
+  mutate(nervous = recode(nervous, 'I am nervous about mental health care' = '1', '0' = '0')) %>%
+  mutate(embarrassed = recode(embarrassed, 'I feel embarrassed about needing mental health care' = '1', '0' = '0')) %>%
+  mutate(lack_comfort = recode(lack_comfort, 'I don’t feel comfortable/welcome in mental health care offices' = '1', '0' = '0')) %>%
+  mutate(no_need = recode(no_need, 'I don’t need mental health care' = '1', '0' = '0')) %>%
+  mutate(bad_experience = recode(bad_experience, 'I have had a bad experience with mental health care' = '1', '0' = '0')) %>%
+  mutate(no_insurance = recode(no_insurance, 'Lack of insurance' = '1', '0' = '0')) %>%
+  mutate(no_transport = recode(no_transport, 'Lack of transportation' = '1', '0' = '0')) %>%
+  mutate(long_wait = recode(long_wait, 'Long waiting lists' = '1', '0' = '0')) %>%
+  mutate(live = recode(live, 'I live here.' = '1', '0' = '0')) %>%
+  mutate(work = recode(work, 'I work here.' = '1', '0' = '0')) %>%
+  mutate(age = recode(age, '18-24 years' = 'Young Adult', '25-29 years' = 'Young Adult', '30-34 years' = 'Young Adult', '35-39 years' = 'Young Adult', '40-44 years' = 'Middle Age', '45-49 years' = 'Middle Age', '50-54 years' = 'Middle Age', '55-59 years' = 'Middle Age', '60-64 years' = 'Elderly', '65-69 years' = "Elderly", '70-74 years' = 'Elderly', '75 years or older' = 'Elderly', '0' = 'No Answer')) %>%
+  mutate(zip = recode(zip, '27048' = '1', '27027' = '1', '27025' = '1', '27311' = '2', '27326' = '2', '27375' = '2', '27288' = '2', '27320' = '3', '27358' = '3', '27357' = '3', '27214' = '3', '27249' = '3', 'Other - Write In' = '0', '0' = '0')) %>%
+  mutate(live_work = if_else(live == '1' & work == '1', '1', '0')) %>%
+  mutate(white = recode(white, "White or Caucasian" = '1', '0' = '0')) %>%
+  
+  mutate(AmIn = recode(AmIn, "American Indian or Alaska Native" = '1', '0' = '0')) %>%
+  rename(american_in_alaskanat = AmIn)%>%
+  
+  mutate(Asian = recode(Asian, "Asian or Asian American" = '1', '0' = '0')) %>%
+  
+  mutate(blk = recode(blk, "Black or African American" = '1', '0' = '0')) %>%
+  rename(black = blk)%>%
+  
+  mutate(hispanic = recode(hispanic, "Hispanic or Latino" = '1', '0' = '0')) %>%
+  
+  mutate(mid_east = recode(midE, "Middle Eastern or North African" = '1', '0' = '0'))%>%
+  mutate(Race = case_when(
+    white == 1 ~ "White",
+    american_in_alaskanat == 1 ~ "American Indian Alaska Native",
+    Asian == 1 ~ "Asian",
+    black == 1 ~ "Black",
+    hispanic == 1 ~ "Hispanic",
+    mid_east == 1 ~ "Middle Eastern"
+  ))
+
 ```
 
 ```{r, echo=FALSE}
-primary_care_race1 <- primary_care %>%
-  group_by(Race) %>%
-  filter(Race != "Asian",
-         Race != "American Indian Alaska Native",
-         Race != "White",
-         Race != "Black",
-         Race != "NA") %>%
-  summarise(
-    Total = n(),
-    "Bad Experience" = round(mean(bad_experience == 1, na.rm = TRUE) * 100, 2),
-    "No Insurance" = round(mean(no_insurance == 1, na.rm = TRUE) * 100, 2),
-    "None Nearby" = round(mean(none_nearby == 1, na.rm = TRUE) * 100, 2),
-    "No Transportation" = round(mean(no_transport == 1, na.rm = TRUE) * 100, 2),
-    "Long Wait Times" = round(mean(long_wait == 1, na.rm = TRUE) * 100, 2),
-    "No Answer" = round(mean(none == 1, na.rm = TRUE) * 100, 2))
-knitr::kable(
-  primary_care_race1,
-  caption = "Medical Care Opinions by Racial Group: Percentages cont.",
-  escape = FALSE
-) 
+#mental health table
+mental_health_count <- mental_health %>%
+  filter(Race == "Hispanic") %>%
+  pivot_longer(
+    cols = c(mental_health_disorder, suicide_attempt,	services_available),
+    names_to = "Mental Health",
+    values_to = "Selected") %>%
+  filter(Selected == "1") %>%
+  count(`Mental Health`, name = "Count")%>%
+  mutate(
+     `Mental Health` = recode(
+      `Mental Health`,
+      mental_health_disorder = "Mental Health Disorder",
+      suicide_attempt = "Suicide Attempt",
+      services_available = "Services Available",
+      ))
+
+knitr::kable(mental_health_count, escape = FALSE, caption = "Mental Health Disorders and Suicide Among Hispanics")
+```
+
+```{r, echo=FALSE}
+mental_health_count2 <- mental_health_2 %>%
+  filter(Race == "Hispanic") %>%
+  pivot_longer(
+    cols = c(cost, not_priority,	nervous, embarrassed,	lack_comfort,	no_need,	bad_experience,	no_insurance,	no_nearby,	no_transport,	long_wait, none_these),
+    names_to = "Mental Health Access",
+    values_to = "Selected") %>%
+  filter(Selected == "1") %>%
+  count(`Mental Health Access`, name = "Count")%>%
+  mutate(
+     `Mental Health Access` = recode(
+      `Mental Health Access`,
+      cost = "Cost",
+      not_priority = "Not a Priority",
+      nervous = "Nervous to get care",
+      embarrassed = "Embarrassed to seek care",
+      lack_comfort = "Don't feel Comfortable in mental health offices",
+      no_need = "Don't feel like it's needed",
+      bad_experience = "Bad experience",
+      no_insurance = "No insurance",
+      no_nearby = "Nothing Nearby",
+      no_transport = "No transportation",
+      long_wait = "Long wait",
+      none_these = "Non of these"
+      )) %>%
+   arrange(desc(Count))
+
+knitr::kable(mental_health_count2, escape = FALSE, caption = "Mental Health Access Among Hispanics")
+
 ```

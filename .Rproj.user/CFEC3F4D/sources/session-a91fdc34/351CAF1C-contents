@@ -1,0 +1,64 @@
+---
+title: Acts for Autism Focus Group
+output:
+  pdf_document:
+    toc: true
+    latex_engine: xelatex
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+    fig_height: 6
+    fig_width: 12
+    fig_align: center
+
+includes:
+  in_header: header.tex
+
+css: styles.css
+---
+
+```{r setup, include=FALSE, echo=FALSE}
+#Install the package if not already installed
+#install.packages("readxl")
+#install.packages("tidyverse")
+#install.packages("pander")
+#tinytex::install_tinytex()
+#install.packages("gtsummary")
+#install.packages("kableExtra")
+#Load the library
+```
+
+```{r, echo=FALSE, include=FALSE}
+
+library(readxl)
+library(tidyverse)
+library(tidyr)
+library(dplyr)
+library(ggplot2)
+library(pander)
+library(RColorBrewer)
+library(gtsummary)
+library(kableExtra)
+library(stringr)
+
+#loading in documents
+
+```
+# Demographics
+
+There were a total of nine participants in the Acts for Autism Focus Group. Participants six and seven were a mother daughter group, their answers were combined. There was only one Male included in the focus group. The ages ranged from 22 to 46 with the mother of one of the participants being 72. Five of the participants are from the Eden/Reidsville zip code, one from Martinsville Virginia, one from Stoneville, and one from Greensboro. 
+
+```{r, echo=FALSE}
+demographics <- data.frame(
+  Participant = c(1, 2, 3, 4, 5, 6, 7, 8, 9),
+  Age = c(29, 22, 43, 37, 33, 46, 72, 44, 33),
+  Gender = c("Female", "Female", "Male", "Female", "Female", "Female", "Female", "Female", "Female"),
+  Zip = c("27214", "24112", "27288", "27320", "27288", "27048", "27288", "27406", "27288"),
+  Race = c("White", "White", "White", "White", "bi-racial", "White", "White", "Black", "White")
+)
+
+
+knitr::kable(demographics, caption = "Acts for Autism: Demographics")
+```
+

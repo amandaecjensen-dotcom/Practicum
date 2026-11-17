@@ -1,0 +1,11 @@
+"0","focus_group <- data.frame(
+  ID = C(1, 2, 3, 4, 5, 6, 7, 8, 9),
+  age = c(29, 22, 43, 37, 33, 46, 72, 44, 33),
+  gender = c(Female, Female, Male, Female, Female, Female, Female, Female, Female),
+  zip = c(27214, 24112, 27288, 27320, 27288, 27048, 27288, 27406, 27288),
+  Race_Ethnicity = c(White, White, White, White, bi-racial, White, White, Black, White)
+)
+"
+"2","Error in `contrasts<-`(`*tmp*`, how.many, value = contr) : 
+  contrasts can be applied only to factors with 2 or more levels
+"
