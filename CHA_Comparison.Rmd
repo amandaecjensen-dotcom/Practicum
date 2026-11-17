@@ -20,13 +20,16 @@ css: styles.css
 
 ```{r setup, include=FALSE, echo=FALSE}
 #Install the package if not already installed
-install.packages("readxl")
-install.packages("tidyverse")
-install.packages("pander")
-tinytex::install_tinytex()
-install.packages("gtsummary")
-install.packages("kableExtra")
+#install.packages("readxl")
+#install.packages("tidyverse")
+#install.packages("pander")
+#tinytex::install_tinytex()
+#install.packages("gtsummary")
+#install.packages("kableExtra")
 #Load the library
+```
+
+```{r, echo=FALSE, include=FALSE}
 
 library(readxl)
 library(tidyverse)
