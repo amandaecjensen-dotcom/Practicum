@@ -45,9 +45,10 @@ library(stringr)
 #loading in documents
 
 ```
+
 # Demographics
 
-There were a total of nine participants in the Acts for Autism Focus Group. Participants six and seven were a mother daughter group, their answers were combined. There was only one Male included in the focus group. The ages ranged from 22 to 46 with the mother of one of the participants being 72. Five of the participants are from the Eden/Reidsville zip code, one from Martinsville Virginia, one from Stoneville, and one from Greensboro. 
+There were a total of nine participants in the Acts for Autism Focus Group. Participants six and seven were a mother daughter group, their answers were combined. There was only one Male included in the focus group. The ages ranged from 22 to 46 with the mother of one of the participants being 72. Five of the participants are from the Eden/Reidsville zip code, one from Martinsville Virginia, one from Stoneville, and one from Greensboro.
 
 ```{r, echo=FALSE}
 demographics <- data.frame(
@@ -62,3 +63,12 @@ demographics <- data.frame(
 knitr::kable(demographics, caption = "Acts for Autism: Demographics")
 ```
 
+# Summary Report
+
+## Accessing and Finding Resources in Rockingham County
+
+::: {style="text-align: center;"}
+**"Everyone emphasizes the importance of early intervention, but you can’t get in for services."**
+:::
+
+From the eight families interviewed, accessing and finding resources within Rockingham County is extremely difficult or not possible. The ability to access ABA (Applied Behavior Analysis) therapy is limited with one participant mentioning how at-home ABA "sucked" but that there was nothing like Acts for Autism in the Martinsville area. Those who do have access to ABA mention how the service is 
