@@ -65,10 +65,30 @@ knitr::kable(demographics, caption = "Acts for Autism: Demographics")
 
 # Summary Report
 
-## Accessing and Finding Resources in Rockingham County
+## Accessing and Finding Resources for a Loved One with Autism in Rockingham County
 
 ::: {style="text-align: center;"}
 **"Everyone emphasizes the importance of early intervention, but you can’t get in for services."**
 :::
 
-From the eight families interviewed, accessing and finding resources within Rockingham County is extremely difficult or not possible. The ability to access ABA (Applied Behavior Analysis) therapy is limited with one participant mentioning how at-home ABA "sucked" but that there was nothing like Acts for Autism in the Martinsville area. Those who do have access to ABA mention how the service is 
+From the eight families interviewed, accessing and finding resources within Rockingham County is extremely difficult or not possible. The ability to access ABA (Applied Behavior Analysis) therapy is limited with one participant mentioning how at-home ABA "sucked" and that there was nothing like Acts for Autism in the Martinsville area. Another participant corroborated this experience saying that there were many no-shows, changing people, and that they went months without a worker. Access to ABA services within schools is also lacking. It was reported to be available at Douglas Elementary but not at Central Elementary. Other issues obtaining services such as pediatric services, occupational therapy, and speech therapy are long wait times with one participant mentioning a year long wait time for occupational therapy, and lack of insurance coverage. Lack of insurance coverage varied with some participants unable to afford the deductible to their insurance only covering thirty sessions of therapy. Some participants chose to pay the high costs but reported it to be very difficult financially. From the participant reports it seems that it is more difficult to find care for their young children. Once children are in the school system there are slightly more resources available but not every school has the same services.
+
+## Accessing and Finding Resources for the Caretaker of Someone with Autism
+
+::: {style="text-align: center;"}
+**"We connected with people through Acts 4 Autism and foster care. Connection events are critical because it takes a village. There’s nothing else for caregivers here."**
+:::
+
+Accessing resources as a caretaker for a family member with Autism is difficult in Rockingham County. One participant explained how they tried applying for the NC Innovations Waiver—which helps provide home and community services to those with autism—has a seven to fifteen year waiting list. It was also expressed how a lot of resources are too expensive especially after paying for necessary medical interventions. Acts for Autism seems to be the only available service within the county. Events are also not entirely inclusive, with one participant explaining how the Special Olympics were not safe for their family because there were no barriers and the event was too crowded to accommodate an eloper. It is also difficult to find childcare providers who are trained in handling a child with autism which barres parents from anticipating in self-care activities.
+
+## Resources Recommendations
+
+::: {style="text-align: center;"}
+**"I would have more recommendations for other families if there were more resources here."**
+:::
+
+Acts for Autism is heavily recommended from the participants; however, one participant mentions how "the needs of families are so broad it's hard to find similarities in eachother's circumstances." Which highlights the need for diverse resources that can cater to the spectrum of Autism. Other resources shared were more broad such as following recommendations from primary care providers, getting ABA, occupational therapy, speech therapy, and food aversion therapy set up as soon as possible. Others mentioned the importance of self-care and getting set up with a support group to help find parents who are going through a similar situation. One participant said "Self-care! Don't neglect yourself. Depending on the level of support that your loved one needs, it can be a big job."
+
+## What Else?
+
+
