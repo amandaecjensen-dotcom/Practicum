@@ -42,7 +42,9 @@ library(gtsummary)
 library(kableExtra)
 library(stringr)
 library(broom.helpers)
-
+library(DescTools)
+library(ResourceSelection)
+library(pROC)
 #loading in documents
 
 ```
@@ -3195,7 +3197,7 @@ run_dental_model <- function(var23, var26, title){
   hl <- hoslem.test(
     model$y,
     fitted(model),
-    g = 8
+    g = 6
   )
 
   nagelkerke <- PseudoR2(
