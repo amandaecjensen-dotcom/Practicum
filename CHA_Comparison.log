@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.16)  17 NOV 2026 12:32
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.16)  16 NOV 2026 19:00
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -6,9 +6,9 @@ entering extended mode
 (./CHA_Comparison.tex
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/base/article.cls
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/base/article.cls
 Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/base/size10.clo
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/base/size10.clo
 File: size10.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
 )
 \c@part=\count273
@@ -22,15 +22,15 @@ File: size10.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
 \abovecaptionskip=\skip49
 \belowcaptionskip=\skip50
 \bibindent=\dimen150
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: xetex.def on input line 274.
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/graphics-def/xetex.def
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/graphics-def/xetex.def
 File: xetex.def 2025/11/01 v5.0p Graphics/color driver for xetex
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `RGB' extended on input line 1365.
 Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
@@ -39,14 +39,14 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty
 Package: geometry 2026/11/03 v6.1 Page Geometry
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
 Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
-) (/home/joseph/.TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
-(/home/joseph/.TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
 Package: iftex 2024/12/12 v1.0g TeX engine tests
 ))
 \Gm@cnth=\count281
@@ -61,20 +61,20 @@ Package: iftex 2024/12/12 v1.0g TeX engine tests
 \Gm@layouthoffset=\dimen157
 \Gm@layoutvoffset=\dimen158
 \Gm@dimlist=\toks18
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2026-08-26 v2.18e AMS math features
 \@mathmargin=\skip51
 For additional information on amsmath, use the `?' option.
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty
 Package: amstext 2026/06/26 v2.01 AMS text
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks19
 \ex@=\dimen159
-)) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty
+)) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 \pmbraise@=\dimen160
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
 \inf@bad=\count284
@@ -124,33 +124,33 @@ LaTeX Info: Redefining \Relbar on input line 942.
 \mathdisplay@stack=\toks23
 LaTeX Info: Redefining \[ on input line 2937.
 LaTeX Info: Redefining \] on input line 2938.
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-)) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/home/joseph/.TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty
+)) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/unicode-math/unicode-math.sty (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty
 Package: expl3 2026-09-09 L3 programming layer (loader) 
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-xetex.def
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-xetex.def
 File: l3backend-xetex.def 2026-09-09 L3 backend support: XeTeX
 \g__graphics_track_int=\count296
 \g__pdfannot_backend_int=\count297
 \g__pdfannot_backend_link_int=\count298
 ))
 Package: unicode-math 2023/08/13 v0.8r Unicode maths in XeLaTeX and LuaLaTeX
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/unicode-math/unicode-math-xetex.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/unicode-math/unicode-math-xetex.sty
 Package: unicode-math-xetex 2023/08/13 v0.8r Unicode maths in XeLaTeX and LuaLaTeX
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
 Package: xparse 2025-10-09 L3 Experimental document command parser
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/l3packages/l3keys2e/l3keys2e.sty
 Package: l3keys2e 2025-10-09 LaTeX2e option processing using LaTeX3 keys
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/fontspec/fontspec.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/fontspec/fontspec.sty
 Package: fontspec 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTeX
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/fontspec/fontspec-xetex.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/fontspec/fontspec-xetex.sty
 Package: fontspec-xetex 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTeX
 \l__fontspec_script_int=\count299
 \l__fontspec_language_int=\count300
@@ -166,11 +166,11 @@ Package: fontspec-xetex 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTeX
 \l__fontspec_tmpa_dim=\dimen168
 \l__fontspec_tmpb_dim=\dimen169
 \l__fontspec_tmpc_dim=\dimen170
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/base/fontenc.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/base/fontenc.sty
 Package: fontenc 2026-07-31 v2.2a Standard LaTeX package
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/base/fix-cm.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/base/fix-cm.sty
 Package: fix-cm 2020/11/24 v1.1t fixes to LaTeX
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/base/ts1enc.def
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/base/ts1enc.def
 File: ts1enc.def 2001/06/05 v3.0e (jk/car/fm) Standard LaTeX file
 LaTeX Font Info:    Redeclaring font encoding TS1 on input line 47.
 LaTeX Encoding Info:    Redeclaring text command \capitalcedilla (encoding TS1) on input line 49.
@@ -305,7 +305,7 @@ LaTeX Encoding Info:    Redeclaring text symbol \textdiv (encoding TS1) on input
 \g__um_fonts_used_int=\count311
 \l__um_primecount_int=\count312
 \g__um_primekern_muskip=\muskip18
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/lm/lmodern.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/unicode-math/unicode-math-table.tex))) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/lm/lmodern.sty
 Package: lmodern 2015/05/01 v1.6.1 Latin Modern Fonts
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
 (Font)                  OT1/cmr/m/n --> OT1/lmr/m/n on input line 22.
@@ -339,7 +339,7 @@ LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
 (Font)                  OT1/cmr/bx/it --> OT1/lmr/bx/it on input line 37.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/tools/longtable.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/tools/longtable.sty
 Package: longtable 2026-10-05 v4.28 Multi-page Table package (DPC)
 \LTleft=\skip54
 \LTright=\skip55
@@ -357,7 +357,7 @@ Package: longtable 2026-10-05 v4.28 Multi-page Table package (DPC)
 \c@LT@tables=\count316
 \c@LT@chunks=\count317
 \LT@p@ftn=\toks24
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \heavyrulewidth=\dimen172
 \lightrulewidth=\dimen173
@@ -376,7 +376,7 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count320
 \@lastruleclass=\count321
 \@thisrulewidth=\dimen184
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/tools/array.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/tools/array.sty
 Package: array 2026/06/26 v2.7b Tabular extension package (FMi)
 \col@sep=\dimen185
 \ar@mcellbox=\box60
@@ -387,7 +387,7 @@ Package: array 2026/06/26 v2.7b Tabular extension package (FMi)
 \ar@cellbox=\box61
 )
 \c@none=\count322
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/tools/calc.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/tools/calc.sty
 Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
 \calc@Acount=\count323
 \calc@Bcount=\count324
@@ -399,20 +399,20 @@ LaTeX Info: Redefining \setlength on input line 86.
 LaTeX Info: Redefining \addtolength on input line 87.
 \calc@Ccount=\count325
 \calc@Cskip=\skip62
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
 \etb@tempcnta=\count326
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/mdwtools/footnote.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/mdwtools/footnote.sty
 Package: footnote 1997/01/28 1.13 Save footnotes around boxes
 \fn@notes=\box62
 \fn@width=\dimen189
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty
 Package: graphicx 2026-06-26 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty
 Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/graphics/trig.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: xetex.def on input line 106.
@@ -421,40 +421,40 @@ Package graphics Info: Driver file: xetex.def on input line 106.
 \Gin@req@width=\dimen191
 )
 \pandoc@box=\box63
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/multirow/multirow.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/multirow/multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip63
 \multirow@cntb=\count327
 \multirow@dima=\skip64
 \bigstrutjot=\dimen192
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/wrapfig/wrapfig.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/wrapfig/wrapfig.sty
 \wrapoverhang=\dimen193
 \WF@size=\dimen194
 \c@WF@wrappedlines=\count328
 \WF@box=\box64
 \WF@everypar=\toks26
 Package: wrapfig 2003/01/31  v 3.6
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/float/float.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \c@float@type=\count329
 \float@exts=\toks27
 \float@box=\box65
 \@float@everytoks=\toks28
 \@floatcapt=\box66
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/colortbl/colortbl.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/colortbl/colortbl.sty
 Package: colortbl 2026/05/01 v1.0l Color table columns (DPC)
 new hooks used!!
 \minrowclearance=\skip65
 \rownum=\count330
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/pdflscape/pdflscape.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/pdflscape/pdflscape.sty
 Package: pdflscape 2025-06-23 v0.14 Display of landscape pages in PDF
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
 Package: pdflscape-nometadata 2025-06-23 v0.14 Display of landscape pages in PDF (HO)
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/graphics/lscape.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/graphics/lscape.sty
 Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 )
 Package pdflscape Info: Auto-detected driver: dvipdfm (xetex) on input line 98.
-)) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/tools/tabularx.sty
+)) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/tools/tabularx.sty
 Package: tabularx 2026-06-01 v2.12a `tabularx' package (DPC)
 \TX@col@width=\dimen195
 \TX@old@table=\dimen196
@@ -463,22 +463,22 @@ Package: tabularx 2026-06-01 v2.12a `tabularx' package (DPC)
 \TX@delta=\dimen199
 \TX@cols=\count331
 \TX@ftn=\toks29
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/xltabular/xltabular.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/xltabular/xltabular.sty
 Package: xltabular 2025/02/28 v0.2i `xltabular' package (hv,RN)
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/ltablex/ltablex.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/ltablex/ltablex.sty
 Package: ltablex 2014/08/13 v1.1 Modified tabularx
-)) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/threeparttable/threeparttable.sty
+)) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/threeparttable/threeparttable.sty
 Package: threeparttable 2003/06/13  v 3.0
 \@tempboxb=\box67
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/threeparttablex/threeparttablex.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/threeparttablex/threeparttablex.sty
 Package: threeparttablex 2013/07/23 v0.3 by daleif
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/environ/environ.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/environ/environ.sty
 Package: environ 2014/05/04 v0.3 A new way to define environments
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/trimspaces/trimspaces.sty
 Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 ))
 \TPTL@width=\skip66
-) (/home/joseph/.TinyTeX/texmf-dist/tex/generic/ulem/ulem.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/ulem/ulem.sty
 \UL@box=\box68
 \UL@hyphenbox=\box69
 \UL@skip=\skip67
@@ -489,56 +489,56 @@ Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 \ULC@box=\box70
 Package: ulem 2019/11/18
 \ULdepth=\dimen258
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/makecell/makecell.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/makecell/makecell.sty
 Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
 \rotheadsize=\dimen259
 \c@nlinenum=\count333
 \TeXr@lab=\toks31
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/bookmark/bookmark.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/bookmark/bookmark.sty
 Package: bookmark 2026-10-17 v1.33 PDF bookmarks (HO)
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty
 Package: hyperref 2026-11-03 v7.01t Hypertext links for LaTeX
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-) (/home/joseph/.TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-) (/home/joseph/.TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
-(/home/joseph/.TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
-) (/home/joseph/.TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
 Package: pdftexcmds 2026-10-28 v0.34 Utility functions of pdfTeX for LuaTeX (HO)
-(/home/joseph/.TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode not found.
-)) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty
+)) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty
-Package: nameref 2026-11-03 v2.60 Cross-referencing by name of section
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
-) (/home/joseph/.TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
 \c@section@level=\count334
-) (/home/joseph/.TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
 )
 \@linkdim=\dimen260
 \Hy@linkcounter=\count335
 \Hy@pagecounter=\count336
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2026-11-03 v7.01t Hyperref: PDFDocEncoding definition (HO)
-) (/home/joseph/.TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
 \Hy@SavedSpaceFactor=\count337
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def
 File: puenc.def 2026-11-03 v7.01t Hyperref: PDF Unicode definition (HO)
 )
 Package hyperref Info: Option `unicode' set `true' on input line 4070.
@@ -550,15 +550,15 @@ Package hyperref Info: Backreferencing OFF on input line 4219.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4466.
 \c@Hy@tempcnt=\count338
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/url/url.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip19
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4805.
 \XeTeXLinkMargin=\dimen261
-(/home/joseph/.TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
-(/home/joseph/.TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
 \Fld@menulength=\count339
@@ -576,22 +576,22 @@ Package hyperref Info: PDF/A mode OFF on input line 6121.
 \c@Hfootnote=\count342
 )
 Package hyperref Info: Driver (autodetected): hxetex.
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/hyperref/hxetex.def
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/hyperref/hxetex.def
 File: hxetex.def 2026-11-03 v7.01t Hyperref driver for XeTeX
 \pdfm@box=\box71
 \c@Hy@AnnotLevel=\count343
 \HyField@AnnotCount=\count344
 \Fld@listcount=\count345
 \c@bookmark@seq@number=\count346
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
-(/home/joseph/.TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
 Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
 )
 \Hy@SectionHShift=\skip68
-) (/home/joseph/.TinyTeX/texmf-dist/tex/latex/bookmark/bkm-xetex.def
+) (/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/bookmark/bkm-xetex.def
 File: bkm-xetex.def 2026-10-17 v1.33 bookmark driver for xetex (HO)
 \BKM@id=\count347
 )) (./CHA_Comparison.aux
@@ -907,7 +907,7 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
 (Font)              scaled to size 5.0pt on input line 2.
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 2.
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
@@ -923,11 +923,11 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 (Font)              scaled to size 4.99947pt on input line 2.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 2.
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 2.
-(/home/joseph/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
+(/Users/amandajensen/Library/TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
@@ -943,40 +943,40 @@ File: CHA_Comparison_files/figure-latex/unnamed-chunk-6-1.pdf Graphic file (type
 [3] [4] [5] [6]
 File: CHA_Comparison_files/figure-latex/unnamed-chunk-17-1.pdf Graphic file (type pdf)
 <use CHA_Comparison_files/figure-latex/unnamed-chunk-17-1.pdf>
-[7] [8] [9] [10] [11]
+[7] [8] [9] [10]
 File: CHA_Comparison_files/figure-latex/unnamed-chunk-36-1.pdf Graphic file (type pdf)
 <use CHA_Comparison_files/figure-latex/unnamed-chunk-36-1.pdf>
-[12] [13]
+[11] [12]
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 952.
+(Font)              scaled to size 8.0pt on input line 936.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 6.0pt on input line 952.
+(Font)              scaled to size 6.0pt on input line 936.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.00073pt on input line 952.
+(Font)              scaled to size 8.00073pt on input line 936.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.00055pt on input line 952.
+(Font)              scaled to size 6.00055pt on input line 936.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 952.
+(Font)              scaled to size 7.99915pt on input line 936.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 952.
+(Font)              scaled to size 5.99936pt on input line 936.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[14]
+[13]
 File: CHA_Comparison_files/figure-latex/unnamed-chunk-42-1.pdf Graphic file (type pdf)
 <use CHA_Comparison_files/figure-latex/unnamed-chunk-42-1.pdf>
-[15] [16]
+[14] [15]
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[17] [18]
+[16] [17]
 File: CHA_Comparison_files/figure-latex/unnamed-chunk-48-1.pdf Graphic file (type pdf)
 <use CHA_Comparison_files/figure-latex/unnamed-chunk-48-1.pdf>
-[19] [20]
+[18] [19]
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[21] [22] (./CHA_Comparison.aux)
+[20] [21] (./CHA_Comparison.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
@@ -986,12 +986,12 @@ LaTeX Warning: There were multiply-defined labels.
 
  ) 
 Here is how much of TeX's memory you used:
- 18182 strings out of 469637
- 333626 string characters out of 5463356
- 918314 words of memory out of 5000000
+ 18178 strings out of 469637
+ 336455 string characters out of 5462082
+ 921216 words of memory out of 5000000
  47052 multiletter control sequences out of 15000+600000
  634061 words of font info for 85 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 90i,11n,114p,1487b,431s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,11n,114p,1487b,482s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on CHA_Comparison.pdf (22 pages).
+Output written on CHA_Comparison.pdf (21 pages).
