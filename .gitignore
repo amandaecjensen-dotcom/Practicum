@@ -2,3 +2,26 @@
 .Rhistory
 .RData
 .Ruserdata
+# RStudio
+.Rproj.user/
+
+# R history and session files
+.Rhistory
+.RData
+.Ruserdata
+
+# LaTeX/PDF build files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# macOS
+.DS_Store
+
+
+
+
