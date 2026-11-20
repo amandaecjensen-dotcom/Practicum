@@ -2542,6 +2542,8 @@ knitr::kable(
 ) 
 ```
 
+\newpage
+
 ## Medical Care Access by Zip-code Region
 
 ```{r, echo=FALSE}
@@ -2745,7 +2747,7 @@ no_answer_model$table
 ```
 
 \newpage
-
+\newpage
 # Dental Care
 
 ```{r, echo=FALSE}
@@ -2804,7 +2806,7 @@ dental_23 <- dental_23 %>%
     )
   )
   
-View(dental_23)
+#View(dental_23)
 ```
 
 ```{r, echo=FALSE}
@@ -2861,7 +2863,6 @@ knitr::kable(dental_combined, escape = FALSE, caption = "Dental Care Access: 202
 ```
 
 \newpage
-
 ## Dental Care Access by Racial/Ethnic Group
 
 ```{r,echo=FALSE}
@@ -3189,6 +3190,38 @@ run_dental_model <- function(var23, var26, title){
     family = binomial
   )
 
+   # -------- Goodness-of-fit statistics --------
+
+  hl <- hoslem.test(
+    model$y,
+    fitted(model),
+    g = 8
+  )
+
+  nagelkerke <- PseudoR2(
+    model,
+    which = "Nagelkerke"
+  )
+
+  roc_obj <- roc(
+    model_data$outcome,
+    fitted(model),
+    quiet = TRUE
+  )
+
+  fit_stats <- tibble(
+    Outcome = title,
+    AIC = round(AIC(model), 1),
+    Nagelkerke_R2 = round(nagelkerke, 3),
+    HL_ChiSq = round(as.numeric(hl$statistic), 2),
+    HL_p = round(hl$p.value, 3),
+    AUC = round(as.numeric(auc(roc_obj)), 3)
+  )
+
+  print(fit_stats)
+
+  # -------- Regression table --------
+
   tbl_regression(
     model,
     exponentiate = TRUE
@@ -3233,4 +3266,6 @@ run_dental_model(
   none,
   "Multivariable Logistic Regression of No Answer Responses by Year, Zip Code Region, and Race"
 )
+
+
 ```

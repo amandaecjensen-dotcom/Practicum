@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.16)  16 NOV 2026 19:00
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.16)  19 NOV 2026 21:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -943,40 +943,40 @@ File: CHA_Comparison_files/figure-latex/unnamed-chunk-6-1.pdf Graphic file (type
 [3] [4] [5] [6]
 File: CHA_Comparison_files/figure-latex/unnamed-chunk-17-1.pdf Graphic file (type pdf)
 <use CHA_Comparison_files/figure-latex/unnamed-chunk-17-1.pdf>
-[7] [8] [9] [10]
+[7] [8] [9] [10] [11]
 File: CHA_Comparison_files/figure-latex/unnamed-chunk-36-1.pdf Graphic file (type pdf)
 <use CHA_Comparison_files/figure-latex/unnamed-chunk-36-1.pdf>
-[11] [12]
+[12] [13]
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 8.0pt on input line 936.
+(Font)              scaled to size 8.0pt on input line 952.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(1)/m/n' will be
-(Font)              scaled to size 6.0pt on input line 936.
+(Font)              scaled to size 6.0pt on input line 952.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 8.00073pt on input line 936.
+(Font)              scaled to size 8.00073pt on input line 952.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 6.00055pt on input line 936.
+(Font)              scaled to size 6.00055pt on input line 952.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 7.99915pt on input line 936.
+(Font)              scaled to size 7.99915pt on input line 952.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.99936pt on input line 936.
+(Font)              scaled to size 5.99936pt on input line 952.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[13]
+[14] [15]
 File: CHA_Comparison_files/figure-latex/unnamed-chunk-42-1.pdf Graphic file (type pdf)
 <use CHA_Comparison_files/figure-latex/unnamed-chunk-42-1.pdf>
-[14] [15]
+[16]
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[16] [17]
+[17] [18]
 File: CHA_Comparison_files/figure-latex/unnamed-chunk-48-1.pdf Graphic file (type pdf)
 <use CHA_Comparison_files/figure-latex/unnamed-chunk-48-1.pdf>
-[18] [19]
+[19] [20]
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[20] [21] (./CHA_Comparison.aux)
+[21] [22] (./CHA_Comparison.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
@@ -988,10 +988,10 @@ LaTeX Warning: There were multiply-defined labels.
 Here is how much of TeX's memory you used:
  18178 strings out of 469637
  336455 string characters out of 5462082
- 921216 words of memory out of 5000000
+ 918221 words of memory out of 5000000
  47052 multiletter control sequences out of 15000+600000
  634061 words of font info for 85 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 90i,11n,114p,1487b,482s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,11n,114p,1487b,431s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on CHA_Comparison.pdf (21 pages).
+Output written on CHA_Comparison.pdf (22 pages).
