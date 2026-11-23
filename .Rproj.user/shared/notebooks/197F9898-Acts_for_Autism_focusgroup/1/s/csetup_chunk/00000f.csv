@@ -1,8 +1,0 @@
-"0","#Install the package if not already installed"
-"0","#install.packages(""readxl"")"
-"0","#install.packages(""tidyverse"")"
-"0","#install.packages(""pander"")"
-"0","#tinytex::install_tinytex()"
-"0","#install.packages(""gtsummary"")"
-"0","#install.packages(""kableExtra"")"
-"0","#Load the library"

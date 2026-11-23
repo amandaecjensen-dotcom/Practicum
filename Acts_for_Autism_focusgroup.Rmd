@@ -45,10 +45,12 @@ library(stringr)
 #loading in documents
 
 ```
+
 \newpage
+
 # Demographics
 
-There were a total of nine participants in the Acts 4 Autism Focus Group. Participants six and seven were a mother daughter group, their answers were combined. There was only one Male included in the focus group. The ages ranged from 22 to 46 with the mother of one of the participants being 72. Five of the participants are from the Eden/Reidsville zip code, one from Martinsville Virginia, one from Stoneville, and one from Greensboro.
+There were a total of nine participants in the Acts 4 Autism Focus Group. Participants six and seven were a mother daughter group, their answers were combined. There was only one Male included in the focus group. The ages ranged from 22 to 46 with the mother of one of the participants being 72. Five of the participants are from the Eden/Reidsville zip code, one from Martinsville Virginia, one from Stoneville, and one who recently moved from Rockingham County to Greenboro in an effort to be closer to necessary resources.
 
 ```{r, echo=FALSE}
 demographics <- data.frame(
@@ -56,13 +58,15 @@ demographics <- data.frame(
   Age = c(29, 22, 43, 37, 33, 46, 72, 44, 33),
   Gender = c("Female", "Female", "Male", "Female", "Female", "Female", "Female", "Female", "Female"),
   Zip = c("27214", "24112", "27288", "27320", "27288", "27048", "27288", "27406", "27288"),
-  Race = c("White", "White", "White", "White", "bi-racial", "White", "White", "Black", "White")
+  Race = c("White", "White", "White", "White", "Bi-racial", "White", "White", "Black", "White")
 )
 
 
 knitr::kable(demographics, caption = "Acts 4 Autism: Demographics")
 ```
+
 \newpage
+
 # Summary Report
 
 ## Accessing and Finding Resources for a Loved One with Autism in Rockingham County
@@ -79,7 +83,7 @@ From the eight families interviewed, accessing and finding resources within Rock
 ***"We connected with people through Acts 4 Autism and foster care. Connection events are critical because it takes a village. There’s nothing else for caregivers here."***
 :::
 
-Accessing resources as a caretaker for a family member with Autism is difficult in Rockingham County. One participant explained how they tried applying for the NC Innovations Waiver—which helps provide home and community services to those with autism—has a seven to fifteen year waiting list. It was also expressed how a lot of resources are too expensive especially after paying for necessary medical interventions. Acts 4 Autism seems to be the only available service within the county. Events are also not entirely inclusive, with one participant explaining how the Special Olympics were not safe for their family because there were no barriers and the event was too crowded to accommodate an eloper. It is also difficult to find childcare providers who are trained in handling a child with autism which barres parents from anticipating in self-care activities.
+Accessing resources as a caretaker for a family member with Autism is difficult in Rockingham County. One participant explained how they tried applying for the NC Innovations Waiver—which helps provide home and community services to those with autism—has a seven to fifteen year waiting list. It was also expressed how a lot of resources are too expensive especially after paying for necessary medical interventions. Acts 4 Autism seems to be the only available service within the county. Events are also not entirely inclusive, with one participant explaining how the Special Olympics were not safe for their family because there were no barriers and the event was too crowded to accommodate an eloper. It is also difficult to find childcare providers who are trained in handling a child with autism which bars parents from participating in self-care activities.
 
 ## Resource Recommendations
 
@@ -97,4 +101,4 @@ Acts 4 Autism is heavily recommended from the participants; however, one partici
 ***"We need services for people without Medicaid. I don’t want to quit my job just so we can get more services."***
 :::
 
-The need for more resources within Rockingham County is pertinent. Recommendations made from participants include the creation of an Autism Resource Guide and trained support coach that will help families find care after diagnosis, more visibility work to help destigmatize autism, the creation of an ABA clinic within the county, more options for childcare, and a special needs directory that helps law enforcement understand the situation when a parent of a child who often elopes calls 911 for assistance. Other concerns and struggles shared was the difficulty of having to advocate ones self and their family. There are also issues with feeling isolated as a caregiver due to not knowing what to do or who to ask for help. 
+The need for more resources within Rockingham County is pertinent. Recommendations made from participants include the creation of an Autism Resource Guide and trained support coach that will help families find care after diagnosis, more visibility work to help destigmatize autism, the creation of an ABA clinic within the county, more options for childcare, and a special needs directory that helps law enforcement understand the situation when a parent of a child who often elopes calls 911 for assistance. Other concerns and struggles shared was the difficulty of having to advocate ones self and their family. There are also issues with feeling isolated as a caregiver due to not knowing what to do or who to ask for help.
