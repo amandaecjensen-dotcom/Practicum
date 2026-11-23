@@ -737,7 +737,8 @@ job_comparison <- full_join(job23, job26, by = "Job") %>%
       )
     )
   ) %>%
-  arrange(Job)
+  arrange(Job) %>%
+  select(-job_comparison)
 
 knitr::kable(
   job_comparison,
@@ -2748,8 +2749,6 @@ no_answer_model$table
 
 ```
 
-\newpage
-\newpage
 # Dental Care
 
 ```{r, echo=FALSE}
@@ -3191,36 +3190,6 @@ run_dental_model <- function(var23, var26, title){
     data = model_data,
     family = binomial
   )
-
-   # -------- Goodness-of-fit statistics --------
-
-  hl <- hoslem.test(
-    model$y,
-    fitted(model),
-    g = 6
-  )
-
-  nagelkerke <- PseudoR2(
-    model,
-    which = "Nagelkerke"
-  )
-
-  roc_obj <- roc(
-    model_data$outcome,
-    fitted(model),
-    quiet = TRUE
-  )
-
-  fit_stats <- tibble(
-    Outcome = title,
-    AIC = round(AIC(model), 1),
-    Nagelkerke_R2 = round(nagelkerke, 3),
-    HL_ChiSq = round(as.numeric(hl$statistic), 2),
-    HL_p = round(hl$p.value, 3),
-    AUC = round(as.numeric(auc(roc_obj)), 3)
-  )
-
-  print(fit_stats)
 
   # -------- Regression table --------
 
