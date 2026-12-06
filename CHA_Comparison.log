@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.16)  20 NOV 2026 08:38
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.11.16)  1 DEC 2026 17:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -988,10 +988,10 @@ LaTeX Warning: There were multiply-defined labels.
 Here is how much of TeX's memory you used:
  18178 strings out of 469637
  336455 string characters out of 5462082
- 918204 words of memory out of 5000000
+ 920204 words of memory out of 5000000
  47052 multiletter control sequences out of 15000+600000
  634061 words of font info for 85 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 90i,11n,114p,1487b,431s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,11n,114p,1487b,440s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on CHA_Comparison.pdf (22 pages).
