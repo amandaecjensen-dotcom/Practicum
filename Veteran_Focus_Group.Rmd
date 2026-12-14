@@ -1,0 +1,110 @@
+---
+title: Veterans Focus Group
+output:
+  pdf_document:
+    toc: true
+    latex_engine: xelatex
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+    fig_height: 6
+    fig_width: 12
+    fig_align: center
+
+includes:
+  in_header: header.tex
+
+css: styles.css
+---
+
+```{r setup, include=FALSE, echo=FALSE}
+#Install the package if not already installed
+#install.packages("readxl")
+#install.packages("tidyverse")
+#install.packages("pander")
+#tinytex::install_tinytex()
+#install.packages("gtsummary")
+#install.packages("kableExtra")
+#Load the library
+```
+
+```{r, echo=FALSE, include=FALSE}
+
+library(readxl)
+library(tidyverse)
+library(tidyr)
+library(dplyr)
+library(ggplot2)
+library(pander)
+library(RColorBrewer)
+library(gtsummary)
+library(kableExtra)
+library(stringr)
+
+#loading in documents
+
+```
+
+\newpage
+
+# Demographics
+
+The population of this focus groups includes veterans, family members, and those who work with veterans. There were a total of 6 participants age 45 to 79. The majority of participants were white with one African American and one White Native American. Two participants are from the Eden zip code, three from the Stoneville zip code, and one from the Reidsville zip code. 
+
+```{r, echo=FALSE}
+demographics <- data.frame(
+  Participant = c(1, 2, 3, 4, 5, 6),
+  Age = c(79, 73, 70, 63, 45, 51),
+  Gender = c("Male", "Male", "Female", "Female", "Female", "Male"),
+  Zip = c("27288", "27048", "27048", "27320", "27048", "27288"),
+  Race = c("White", "White", "White", "African-American", "White", "White/Native American")
+)
+
+knitr::kable(demographics, caption = "Veteran Focus Group Demographics")
+```
+# Summary
+
+The purpose of this focus group was to learn more about health issues affecting veterans in Rockingham County, including physical and mental health. And to learn about the resources that are available to them and those that are not. 
+
+## Taking Care of Yourself and Staying Health
+
+A participant who serves veterans shared how there are veterans who never apply for services such as in-home care or mental health services due to shame and various other reasons. They also highlighted the "red tape" surrounding claims with the VA. Other participants expressed how helpful the Bi-Rite in Stokesdale was with food orders and how the veterans food pantry helps keep them fit. 
+
+## Accessing Medical Care
+
+::: {style="text-align: center;"}
+***"It feels like it can take 100 phone calls to get through to somebody, which is awful and a big hurdle for veterans."***
+:::
+
+Many veterans access care through the VA in Kernersville but it is not always accessible since it is far and the volunteer transportation services are not operating anymore. One participant expressed how COVID made a lot of services virtual which can be difficult for veterans to navigate which limits access. Another participant expressed how VA medical services are helpful but not all encompassing. There are some services needed for injuries or disabilities that are not offered by the VA and difficult to access due to lack of income. One participant highlighted how homeless veterans are expected to reach out to churches in the community for services but they are "very closed off tight knit old fashioned communities [that are] racially charged."
+
+## Accessing Dental Care
+
+::: {style="text-align: center;"}
+***"Unless a veteran gets 100% disability from the VA, there's no dental coverage"***
+:::
+
+Dental Care is not accessible unless a veteran is able to receive 100% disability or is completely retired from the military and eligible for Tricare. Many veterans have to go to Greensboro for dental care with limited access in Rockingham County. The dental clinic at the health department has helped some. 
+
+## Mental Health Care
+
+One participant mentioned how if a veteran is diagnosed with a mental illness then it's easier for them to receive appropriate care. Access is seen as being difficult to obtain with limited resources. One participant explains how veterans are high-risk for not following through with services due to shame, which is not helped by the limited resources available. One participant mentioned how accessing mental health care requires many phone calls that often end in disappointment. 
+
+## Social Connection Opportunities 
+
+::: {style="text-align: center;"}
+***"If I was a veteran in a bad situation this is not the place I would choose to be homeless"***
+:::
+
+There are options such as the Veteran's Treatment Court, Disabled American Veterans, and American Legions. However there is not much involvement with the Disabled American Veterans, and American Legions group. One participant said there are maybe five veterans or less who attend. The Disabled American Veterans group doesn't provide transportation to the Kernersville VA anymore due to a lack of volunteers. One participant said that opportunities are very limited in the county and they would like to see this fixed.
+
+## Other Things Affecting Health and Well-being
+
+According to one participant many veterans use the food pantry and VA to get essentials. If the VA is close it's a great resources providing things such as urgent care. The same participant highlighted how they see veterans at the food pantry who have mobility issues who have to choose between food, medication, and utilities due to cost. Other participants highlighted the need for more mental health and substance abuse resources. The Veterans Treatment Court is a good resources but overcoming substance abuse is a difficult process that requires a lot of support. One participant expressed how the political atmosphere affects veterans. They say that "people don't want the county to grow" which limits resources. 
+
+
+## Conclusion  
+
+Overall, more access to essential needs such as food, medication, and affordable housing is needed along with more resources for mental health care. The VA is able to provide many great resources but is not accessible to everyone nor does it provide all the necessary services such as dental care. Growth is needed but some have expressed that it is being held back due to zoning laws and political atmosphere. 
+
